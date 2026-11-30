@@ -1,13 +1,18 @@
 // Bump VERSION whenever any file below changes, or installed copies keep the old one.
-var VERSION = 'narrow-v7';
+// tests/sw.test.js checks that every file the pages load is listed here.
+var VERSION = 'narrow-v8';
 var FILES = [
   './', 'index.html', 'app.html', 'manifest.webmanifest',
-  'landing.css', 'styles.css', 'styles-ide.css',
-  'js/cases.js', 'js/progress.js', 'js/app.js', 'js/landing.js',
-  'js/vendor/supabase.js', 'js/config.js', 'js/sync.js', 'js/py-worker.js',
+  'base.css', 'components.css', 'landing.css',
+  'css/app-shell.css', 'css/library.css', 'css/progress.css', 'css/intro.css', 'css/workspace.css',
+  'css/tests.css', 'css/fix.css', 'css/panes.css', 'css/summary.css', 'css/tour.css', 'css/python.css',
+  'js/cases.js', 'js/progress.js', 'js/landing.js', 'js/py-worker.js',
+  'js/app/core.js', 'js/app/views-library.js', 'js/app/views-progress.js', 'js/app/views-intro.js',
+  'js/app/views-workspace.js', 'js/app/views-tests.js', 'js/app/views-fix.js', 'js/app/views-panes.js',
+  'js/app/views-summary.js', 'js/app/views-python.js', 'js/app/keyboard.js', 'js/app/tour.js', 'js/app/boot.js',
   'assets/narrow-icon.png', 'assets/narrow-wordmark.png',
   'assets/fonts/Geist-Variable.woff2', 'assets/fonts/GeistMono-Variable.woff2',
-  'assets/landing/annot-hero.png', 'assets/landing/annot-hero.svg'
+  'assets/landing/annot-hero.png'
 ];
 
 self.addEventListener('install', function (e) {
@@ -25,3 +30,5 @@ self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== self.location.origin) return;
   e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (hit) { return hit || fetch(e.request); }));
 });
+
+if (typeof module !== 'undefined') module.exports = { FILES: FILES };

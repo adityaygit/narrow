@@ -47,8 +47,61 @@ test('accurate prediction of buggy behaviour is not a mistake', () => {
   const e = C.runTest(passing, run, 'p70', 'False');
   assert.equal(e.predictionMatched, true);
   assert.equal(e.meetsRequirement, false);
-  assert.match(C.feedbackFor(e)[0], /prediction was right/);
+  assert.match(C.feedbackFor(e)[0], /You predicted the bug/);
   assert.equal(C.discrepancyFound(run), true);
+});
+
+test('feedback is one line of meaning, never values', () => {
+  const run = C.createRun(skipped.id);
+  const fb = (pred) => C.feedbackFor(C.runTest(skipped, run, 's3', pred));
+  assert.deepEqual(fb('11'), ['You predicted the bug: the program gets this input wrong.']);
+  assert.deepEqual(fb('14'), ['You expected what the requirement says. The program does something else, so this input shows the bug.']);
+  assert.deepEqual(fb('12'), ['Your prediction was off, and the program gets this input wrong too.']);
+  const r1 = C.createRun(passing.id);
+  assert.deepEqual(C.feedbackFor(C.runTest(passing, r1, 'p71', 'True')), ['Your prediction was right, and this input behaves correctly.']);
+  assert.deepEqual(C.feedbackFor(C.runTest(passing, r1, 'p71', 'False')), ['Your prediction was off, but the program gets this input right.']);
+});
+
+test('case 2 inspect values are exact sentences', () => {
+  const ins = (variant) => skipped.tests.map((t) => skipped.evaluate(variant, t).inspect);
+  assert.deepEqual(ins('len-1'), [
+    '`range(2)` visits `[0, 1]` and adds 4 + 7 = 11.',
+    '`range(0)` visits no indices, so nothing is added and `total` stays 0.',
+    '`range(1)` visits `[0]` and adds 2.'
+  ]);
+  assert.equal(skipped.evaluate('len', skipped.tests[0]).inspect, '`range(3)` visits `[0, 1, 2]` and adds 4 + 7 + 3 = 14.');
+  assert.equal(skipped.evaluate('len+1', skipped.tests[1]).inspect,
+    '`range(2)` reaches index 1 after adding 5. `scores[1]` does not exist (the last index is 0), so Python raises `IndexError`.');
+});
+
+test('every backtick in case text is paired', () => {
+  const walk = (v, at) => {
+    if (typeof v === 'string') assert.equal((v.match(/`/g) || []).length % 2, 0, at + ': ' + v);
+    else if (v && typeof v === 'object') Object.entries(v).forEach(([k, x]) => walk(x, at + '.' + k));
+  };
+  walk(C.CASES, 'CASES');
+  for (const c of C.CASES) {
+    for (const v of c.variants) for (const t of c.tests) walk(c.evaluate(v.id, t), c.id + '.evaluate(' + v.id + ', ' + t.id + ')');
+  }
+});
+
+test('fix state uses fix.selected', () => {
+  const run = C.createRun(passing.id);
+  assert.equal(run.fix.selected, null);
+  assert.equal('choice' in run.fix, false);
+  C.verifyFix(passing, run, '>=');
+  assert.equal(run.fix.selected, '>=');
+});
+
+test('case copy follows the dictionary', () => {
+  const strings = [];
+  const walk = (v) => {
+    if (typeof v === 'string') strings.push(v);
+    else if (v && typeof v === 'object') Object.values(v).forEach(walk);
+  };
+  walk(C.CASES);
+  const banned = /simulat|curated|arbitrary Python|discrepancy|\bClick\b|no penalty|evidence too|not a failure|Here's what you found|[‘’“”!]/;
+  for (const s of strings) assert.doesNotMatch(s, banned, s);
 });
 
 test('predictions are validated and repeats append evidence', () => {
@@ -107,14 +160,6 @@ test('stats separate unique completions, replays and active days', () => {
   assert.equal(s.activeDays, 2);
   assert.equal(s.streak, 2);
   assert.equal(s.activeToday, true);
-});
-
-test('daily featured case rotates deterministically by calendar date', () => {
-  const a = P.featuredIndex(2, '2026-11-29');
-  assert.equal(P.featuredIndex(2, '2026-11-29'), a);
-  assert.notEqual(P.featuredIndex(2, '2026-11-30'), a);
-  assert.equal(P.featuredIndex(2, '2026-12-01'), a);
-  assert.notEqual(P.featuredIndex(2, '2027-01-01'), P.featuredIndex(2, '2026-12-31'));
 });
 
 test('activity grid uses real dates ending in the current week', () => {

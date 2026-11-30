@@ -1,0 +1,51 @@
+/* Case intro screen: landing page header, then Requirement and Bug report side by side, then one call to action. */
+.intro { padding-block: 32px 80px; }
+.intro .back { display: flex; width: max-content; }
+.intro-card { margin-top: 32px; padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+/* same as the workspace brief (.ws-req / .ws-report) */
+.intro-req, .intro-report { font-size: 14px; line-height: 21px; }
+.intro-req { color: var(--bright); }
+.intro-report { color: var(--muted); }
+.intro-actions { margin-top: 24px; }
+
+/* "Where things are" (guided case only): a line drawing of the workspace beside the numbered list.
+   Same hand as the landing's FIG drawings: 1px lines, tonal fills, one orange tick. Hovering an item rings its zone. */
+.intro-map { margin-top: 32px; }
+.intro-map > .b-label { margin-bottom: 12px; }
+.intro-map-body { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 48px; align-items: center; }
+.intro-map-art { position: relative; }
+.intro-map-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+.intro-map-art svg * { stroke-width: 1; vector-effect: non-scaling-stroke; }
+.m-frame { stroke: var(--iron); }
+.m-side { fill: var(--base); }
+.m-panel { fill: var(--obsidian); stroke: var(--iron); }
+.m-panel.m-file { fill: var(--void); }
+.m-card { fill: var(--base); stroke: var(--iron); }
+.m-rule, .m-box, .m-faint { stroke: var(--iron); }
+/* the landing drawings' mid grey, from a token */
+.m-ink { stroke: var(--faint); stroke-opacity: .55; }
+.m-strong, .m-sel { stroke: var(--faint); }
+.intro-map-art .m-tick { stroke: var(--accent); stroke-width: 2; }
+.m-zone { stroke: var(--hot, var(--iron)); stroke-dasharray: var(--dash, 3 3); transition: stroke .15s var(--ease); }
+.intro-map-pin { position: absolute; width: 20px; height: 20px; border-radius: 6px; transform: translate(-50%, -50%); background: var(--void); font-size: 11px; }
+
+.intro-map-list { display: grid; gap: 20px; }
+.intro-map-list li { display: flex; gap: 12px; }
+.intro-map-list .b-step-num { width: 24px; height: 24px; border-radius: 6px; font-size: 12px; }
+.intro-map-list h3 { font-size: 14px; line-height: 21px; font-weight: 500; color: var(--bright); }
+.intro-map-list p { font-size: 14px; line-height: 21px; color: var(--muted); text-wrap: pretty; }
+.intro-map .b-step-num { border-color: var(--hot, var(--border)); color: var(--hot-ink, var(--muted)); transition: border-color .15s var(--ease), color .15s var(--ease); }
+/* the hovered item's number, its pin and its zone share one accent */
+.intro-map:has(li[data-z="1"]:hover) [data-z="1"],
+.intro-map:has(li[data-z="2"]:hover) [data-z="2"],
+.intro-map:has(li[data-z="3"]:hover) [data-z="3"],
+.intro-map:has(li[data-z="4"]:hover) [data-z="4"] { --hot: var(--accent); --hot-ink: var(--bright); --dash: none; }
+@media (prefers-reduced-motion: reduce) { .m-zone, .intro-map .b-step-num { transition: none; } }
+
+@media (max-width: 720px) {
+  /* Phones have no hover and the drawing is small: dashed outlines only add noise there. */
+  .m-zone { stroke: var(--hot, transparent); }
+  .intro { padding-block: 24px 64px; }
+  .intro-card { padding: 20px; grid-template-columns: 1fr; }
+  .intro-map-body { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}

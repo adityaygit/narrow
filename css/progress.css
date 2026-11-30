@@ -1,0 +1,35 @@
+/* Progress panel on the Cases screen (placed full width below the case browser). */
+.progress-panel { padding: 24px; display: grid; gap: 24px; }
+.progress-panel.is-empty { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 16px; padding: 20px 24px; }
+.progress-empty { font-size: 14px; line-height: 20px; color: var(--muted); }
+.progress-note { font-size: 13px; line-height: 20px; color: var(--faint); }
+
+/* Wraps on the panel's own width, so it works full width or in a narrow column. */
+.progress-body { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; }
+.progress-stats { flex: 1 1 320px; min-width: 0; display: grid; gap: 12px; }
+.stat-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.stat { background: var(--obsidian); border: 1px solid var(--border); border-radius: 8px; padding: 16px; display: grid; gap: 4px; align-content: space-between; min-width: 0; }
+.stat dt { font-size: 13px; line-height: 16px; font-weight: 500; color: var(--faint); }
+.stat dd { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 4px; font-size: 32px; line-height: 40px; font-weight: 500; color: var(--bright); }
+.stat-unit { font-size: 14px; line-height: 20px; color: var(--muted); }
+
+.heatmap-wrap { display: grid; gap: 8px; }
+.hm-grid { display: grid; gap: 8px; width: max-content; }
+.hm-months, .heatmap { display: grid; grid-template-columns: repeat(12, 12px); gap: 4px; }
+.hm-months span { font-size: 12px; line-height: 16px; color: var(--faint); white-space: nowrap; }
+.hm-col { display: grid; gap: 4px; }
+.hm-cell { display: block; width: 12px; height: 12px; border-radius: 2px; background: var(--obsidian); border: 1px solid var(--border); }
+/* level 1: orange ring on a dim fill, so it reads as orange (a darker fill alone reads brown) and stays clearly below level 2 */
+.hm-cell.l1 { background: color-mix(in srgb, var(--accent) 30%, var(--obsidian)); border-color: var(--accent); }
+.hm-cell.l2 { background: var(--accent); border-color: transparent; }
+.hm-cell.future { visibility: hidden; }
+.hm-cell.is-today { outline: 1px solid var(--muted); outline-offset: 1px; }
+.hm-legend { display: flex; align-items: center; gap: 4px; justify-content: flex-end; font-size: 12px; line-height: 16px; color: var(--faint); }
+
+.progress-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 16px; }
+
+@media (max-width: 720px) {
+  .progress-panel { padding: 20px; }
+  .stat { padding: 12px; }
+  .stat dt { font-size: 12px; }
+}

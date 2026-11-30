@@ -1,0 +1,116 @@
+/* Narrow app: shell and shared components. Loaded after base.css (the landing page's design system) and before the
+   per-screen files in css/. Use base.css tokens only (--void --base --obsidian --graphite --border --iron --bright --ash
+   --muted --faint --accent --accent-hover --on-accent --good --bad --bad-text) and the landing's breakpoints (1024, 720). */
+body { min-height: 100dvh; }
+h1, h2, h3 { font-weight: 500; text-wrap: balance; }
+/* No ligatures: beginners must see >= and <= exactly as Python spells them. */
+.mono, .diff { font-family: var(--mono); font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; letter-spacing: 0; }
+input { font: inherit; letter-spacing: inherit; color: inherit; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+legend { padding: 0; }
+/* Route changes focus the h1 so screen readers start there; other programmatic focus targets keep the ring. */
+h1:focus-visible { outline: none; }
+#main { scroll-margin-top: var(--nav-h); }
+.i { width: 16px; height: 16px; flex: none; display: inline-block; vertical-align: -3px; }
+
+/* ---------- nav: the landing's header.nav (base.css); only the app's extras live here ---------- */
+.nav-links a[aria-current="page"] { color: var(--bright); }
+.save-status { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 20px; color: var(--faint); }
+.save-status .i { width: 12px; height: 12px; vertical-align: 0; }
+.save-status.is-ok .i { color: var(--good); }
+.save-status.is-off { color: var(--bad-text); }
+.storage-banner { margin-top: 16px; padding: 16px 20px; box-shadow: inset 2px 0 0 var(--bad); color: var(--ash); font-size: 14px; line-height: 20px; }
+
+/* ---------- layout ---------- */
+main { display: block; }
+.page { width: 100%; max-width: 1148px; margin-inline: auto; padding: 32px 32px 80px; }
+.screen.is-entering { animation: enter .3s var(--ease) both; }
+@keyframes enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+.eyebrow { font-size: 13px; line-height: 20px; color: var(--muted); }
+.lede { color: var(--muted); font-size: 18px; line-height: 28px; max-width: 36rem; }
+.muted { color: var(--faint); }
+.fine { color: var(--faint); font-size: 13px; line-height: 20px; }
+.mini-h { font-family: var(--font); font-size: 13px; line-height: 20px; font-weight: 500; color: var(--faint); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.section-head h2 { font-size: 18px; line-height: 24px; }
+/* ---------- buttons: the app's names mapped onto the landing pills (.btn in base.css) ---------- */
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-secondary { background: var(--graphite); border-color: var(--border); color: var(--ash); }
+.btn-secondary:hover { background: #222; color: var(--bright); }
+.btn-ghost { background: transparent; border-color: var(--border); color: var(--ash); }
+.btn-ghost:hover { border-color: var(--iron); color: var(--bright); }
+.btn-danger { background: transparent; border-color: var(--bad); color: var(--bad-text); }
+.btn-danger:hover { border-color: var(--bad-text); }
+.btn-primary .kbd { background: transparent; border-color: rgba(4, 4, 4, .35); box-shadow: none; color: var(--on-accent); }
+
+/* ---------- tags and status ---------- */
+.badge { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 9999px; border: 1px solid var(--border); background: var(--base); font-size: 12px; line-height: 16px; font-weight: 500; color: var(--muted); }
+.chip { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 9999px; font-size: 12px; color: var(--faint); background: var(--obsidian); }
+.chip-accent { color: var(--bright); }
+.status { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; line-height: 20px; color: var(--muted); }
+.status-good { color: var(--good); }
+.status-bad { color: var(--bad-text); }
+.tag { font-family: var(--font); font-size: 12px; padding: 0 4px; margin-left: 4px; white-space: nowrap; }
+.tag-good { color: var(--good); }
+.tag-bad { color: var(--bad-text); }
+.tag-info { color: var(--faint); }
+
+/* ---------- panels ---------- */
+.panel { background: var(--base); border-radius: 12px; padding: 20px; border: 1px solid var(--border); }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.panel-head h2 { font-size: 16px; line-height: 24px; display: flex; align-items: center; gap: 8px; }
+.panel-head h2 .i { color: var(--faint); }
+.panel-help { color: var(--muted); font-size: 14px; line-height: 20px; margin-bottom: 12px; }
+.panel-locked { background: transparent; }
+.panel-locked .panel-help { margin: 0; color: var(--faint); }
+.note { color: var(--muted); font-size: 14px; line-height: 20px; display: flex; gap: 8px; align-items: flex-start; }
+.note .i { margin-top: 2px; }
+.note-good { color: var(--muted); margin-bottom: 12px; }
+.note-good .i { color: var(--good); }
+.note-quiet { color: var(--faint); font-size: 13px; }
+
+/* ---------- intro ---------- */
+.back { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); text-decoration: none; font-size: 14px; padding: 4px 0; border-radius: 4px; margin-bottom: 20px; transition: color .15s var(--ease); }
+.back:hover { color: var(--bright); }
+/* code: the editor half of the world */
+.panel-tabs { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px 8px 0; background: var(--base); border-bottom: 1px solid var(--border); }
+.file-tab { font-family: var(--mono); font-size: 13px; color: var(--bright); padding: 4px 16px; border-right: 1px solid var(--border); }
+.code { padding: 12px 0 16px; font-family: var(--mono); font-size: 13px; line-height: 24px; overflow-x: auto; }
+/* base.css .code-line, laid out as a flex row; the resets let the inspectable line be a <button>. */
+.code-line { display: flex; align-items: center; width: 100%; min-width: max-content; padding: 0 16px 0 0; text-align: left; background: none; border: 0; border-radius: 0; color: var(--bright); }
+.code-line code { flex: 1; }
+.code-line .ln { flex: none; }
+/* Signature: the gutter mark on the line under suspicion. */
+.code-line.is-suspect::before { top: 4px; bottom: 4px; }
+.code-line.is-inspectable { cursor: pointer; transition: background-color .15s var(--ease); }
+.code-line.is-inspectable:hover, .code-line.is-inspected, .code-line.is-edited { background: rgba(255, 255, 255, .04); }
+.code-line.is-inspectable:focus-visible { outline-offset: -2px; border-radius: 0; }
+.inspect-tag { margin-left: 16px; display: inline-flex; align-items: center; gap: 4px; font-family: var(--font); font-size: 12px; color: var(--faint); }
+.code-line.is-inspectable:hover .inspect-tag { color: var(--muted); }
+.tk-pn { color: var(--faint); }
+.table-wrap { overflow-x: auto; }
+.results { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+.results th, .results td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.results th:first-child, .results td:first-child { padding-left: 0; }
+.results thead th { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--faint); }
+.results tbody th { font-weight: 400; }
+.results tbody tr:last-child th, .results tbody tr:last-child td { border-bottom: 0; }
+/* ---------- dialog: a .card (fill, 1px border, 12px radius), no shadow ---------- */
+.dialog { padding: 0; color: var(--bright); width: min(440px, calc(100vw - 48px)); }
+.dialog::backdrop { background: rgba(4, 4, 4, .7); }
+.dialog[open] { animation: enter .2s var(--ease) both; }
+.dialog form { padding: 24px; display: grid; gap: 8px; }
+.dialog h2 { font-size: 18px; line-height: 1.3; }
+.dialog p { color: var(--muted); font-size: 14px; line-height: 20px; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.noscript { padding: 24px; }
+@media (max-width: 720px) {
+  .nav-links { display: flex; } /* base.css hides them for the landing; the app needs Home and Cases on a phone */
+  .save-status span { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; } /* dot only, label stays for screen readers */
+  .page { padding: 24px 24px 64px; }
+  .btn { height: 36px; }
+}

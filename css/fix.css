@@ -1,0 +1,62 @@
+/* Explain, fix and verify. Built on the landing's .b-options / .b-radio (#how step 5) and .b-results / .b-pass (step 6). */
+.fx-field { margin: 0; padding: 0; border: 0; min-width: 0; }
+
+/* choice rows: the label fills the row so the whole row is the click target */
+.fx-options li { position: relative; padding: 0; transition: border-color .15s var(--ease), color .15s var(--ease); }
+.fx-options li:hover { border-color: var(--iron); }
+.fx-options li.is-on { border-color: var(--accent); }
+.fx-options label { flex: 1; display: flex; align-items: flex-start; gap: 10px; min-width: 0; padding: 10px 12px; cursor: pointer; }
+.fx-options .b-radio svg { opacity: 0; }
+.fx-options .is-on .b-radio svg { opacity: 1; }
+/* the real radio stays in the tab order, visually hidden; its focus shows on the row */
+.fx-input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.fx-options li:has(.fx-input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fx-options li:has(.fx-input:disabled) label { cursor: default; }
+.fx-options li:has(.fx-input:disabled):not(.is-on) { opacity: .6; }
+.fix-panel .fx-options label { align-items: center; }
+.fx-code { flex: 1; min-width: 0; font-size: 13px; line-height: 20px; color: var(--ash); }
+.fx-options .is-on .fx-code { color: var(--bright); }
+
+/* left-bar status (landing .cmp-row[data-state]) for feedback and the verify header */
+.fx-feedback, .fx-verify-head { padding-left: 12px; box-shadow: inset 2px 0 0 var(--iron); }
+.fx-feedback { display: grid; gap: 4px; margin: 16px 0; }
+.fx-feedback[data-state="ok"], .fx-verify-head[data-state="ok"] { box-shadow: inset 2px 0 0 var(--good); }
+.fx-feedback[data-state="gap"], .fx-verify-head[data-state="gap"] { box-shadow: inset 2px 0 0 var(--bad); }
+.fx-feedback .status, .fx-verify-head .status { font-weight: 500; }
+.fx-alert { margin: 12px 0 0; font-size: 13px; line-height: 20px; color: var(--bad-text); }
+.explain-panel .actions, .fix-panel > .actions { margin-top: 16px; }
+.fix-panel > .fine { margin-top: 8px; }
+
+/* verify results: one row per test (call, requirement, program, Pass/Fail) */
+.fx-verify { display: grid; gap: 12px; margin-top: 20px; }
+.fx-results-head, .fx-results li { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) 56px; align-items: center; gap: 12px; }
+.fx-results-head { padding: 0 12px; margin-bottom: -4px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--faint); }
+.fx-results li { font-size: 13px; line-height: 20px; }
+.fx-call, .fx-cell { min-width: 0; overflow-wrap: anywhere; }
+.fx-call { color: var(--ash); }
+.fx-k { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.fx-err { color: var(--bad-text); }
+.fx-results .b-pass .i { width: 12px; height: 12px; vertical-align: 0; }
+.b-pass.fx-fail { color: var(--bad-text); }
+.fx-verify.is-new .fx-results li { animation: fx-in .3s var(--ease) both; animation-delay: calc(var(--d, 0) * 60ms); }
+@keyframes fx-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* attempts: quiet pills */
+.fx-attempts { display: grid; gap: 8px; margin-top: 20px; }
+.fx-attempts ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.fx-attempts li { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border: 1px solid var(--border); border-radius: 9999px; font-size: 13px; color: var(--muted); }
+.fx-attempts .i { width: 12px; height: 12px; vertical-align: 0; }
+.fx-attempts li[data-state="ok"] .i { color: var(--good); }
+.fx-attempts li[data-state="gap"] .i { color: var(--bad-text); }
+
+/* phone: each result stacks (call and result on top, then labelled values), so nothing overflows (B2) */
+@media (max-width: 720px) {
+  .fx-results-head { display: none; }
+  .fx-results li { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "call res" "req req" "prog prog"; gap: 4px 12px; }
+  .fx-call { grid-area: call; }
+  .fx-cell { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
+  .fx-cell:nth-child(2) { grid-area: req; }
+  .fx-cell:nth-child(3) { grid-area: prog; }
+  .fx-results .b-pass { grid-area: res; }
+  .fx-k { position: static; width: auto; height: auto; overflow: visible; clip: auto; font-size: 12px; font-weight: 500; color: var(--faint); }
+}

@@ -1,0 +1,21 @@
+/* Cases screen (library): page header, the landing's tabbed case browser (.cb, components.css) and progress. */
+.lib { padding-block: 32px 80px; }
+
+/* tabs: "Case N" plus the title; the title hides visually on phones but stays in the tab's name */
+.lib-tab { gap: 8px; }
+.lib-tab[aria-selected="true"] .lib-tab-n { color: var(--faint); }
+
+/* code at 13/24, as .b-code; app-shell's .code would make it 14/28 */
+.lib .cb-code { padding: 16px 0; font-size: 13px; line-height: 24px; }
+
+/* the foot holds real buttons instead of the landing's text links */
+.lib-foot { gap: 8px; height: auto; min-height: 44px; padding: 8px 12px; flex-wrap: wrap; }
+.lib-status { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: 13px; color: var(--faint); }
+
+.lib-progress { margin-top: 32px; }
+
+@media (max-width: 720px) {
+  .lib { padding-block: 32px 56px; }
+  .lib-tab-t { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .lib-tab { min-width: 88px; }
+}

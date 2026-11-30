@@ -1,6 +1,6 @@
 /* Narrow case data and deterministic evaluation.
-   Programs are curated: each case simulates its own small Python function in JS.
-   Nothing here executes arbitrary Python. Works in the browser (window.NarrowCases)
+   Each case reproduces one small Python function exactly, written in JS.
+   Nothing here runs Python. Works in the browser (window.NarrowCases)
    and in Node (module.exports) so the logic can be tested. */
 (function (root) {
   'use strict';
@@ -27,7 +27,7 @@
     kind: 'guided',
     blurb: 'A grading helper fails a student who met the cutoff. Find the score it gets wrong.',
     skill: 'Boundary testing',
-    requirement: 'Scores of 70 or higher pass. is_passing(score) should return True for a passing score and False otherwise.',
+    requirement: 'Scores of 70 or higher pass. `is_passing(score)` should return `True` for a passing score and `False` otherwise.',
     report: 'A student scored exactly 70 and was told they failed. The teacher says 70 is a passing score.',
     functionName: 'is_passing',
     file: 'grading.py',
@@ -52,40 +52,33 @@
       };
     },
     inspectTitle: 'Line 2: value of the comparison',
-    inspectHelp: 'Line 2 compares the score with 70. The comparison’s value is exactly what the function returns.',
+    inspectHelp: 'Line 2 compares the score with 70. The value of the comparison is what the function returns.',
     variants: [
-      { id: '>', code: 'score > 70', explain: 'This is the original code. > means “strictly greater than”, so 70 > 70 is False and a score of exactly 70 still fails.' },
-      { id: '>=', code: 'score >= 70', explain: '>= means “greater than or equal to”. It includes 70 itself, so 69 fails, 70 passes and 71 passes.' },
-      { id: '<', code: 'score < 70', explain: '< reverses the rule: low scores pass and high scores fail.' },
-      { id: '<=', code: 'score <= 70', explain: '<= includes 70, but it points the wrong way: 69 passes and 71 fails.' }
+      { id: '>', code: 'score > 70', explain: 'This is the original code. `>` means "strictly greater than", so `70 > 70` is `False` and a score of exactly 70 still fails.' },
+      { id: '>=', code: 'score >= 70', explain: 'With `>=`, the comparison means "greater than or equal to". That includes 70 itself, so 69 fails, 70 passes and 71 passes.' },
+      { id: '<', code: 'score < 70', explain: '`<` reverses the rule: low scores pass and high scores fail.' },
+      { id: '<=', code: 'score <= 70', explain: '`<=` includes 70, but it points the wrong way: 69 passes and 71 fails.' }
     ],
     hints: [
-      'Try a score close to the cutoff, on each side of it.',
-      'What should happen for a score of exactly 70? Run that test and compare it with the requirement.',
-      'Does > include the value on its right? Is 70 > 70 True or False?'
+      'The three tests sit just below, exactly on and just above the cutoff. Which one breaks the requirement?',
+      'What should happen for a score of exactly 70? Compare the requirement with what `is_passing(70)` returned.',
+      'Does `>` include the value on its right? Is `70 > 70` `True` or `False`?'
     ],
     cause: {
-      prompt: 'Based on your evidence, what is causing the wrong result?',
+      prompt: 'Why does `is_passing(70)` return `False`?',
       options: [
         { id: 'a', text: 'Scores above 70 are being marked as failing.', correct: false,
-          feedback: 'Check the evidence for 71: the program returned True, which matches the requirement. The problem is somewhere else.' },
-        { id: 'b', text: 'The > operator leaves out the cutoff itself, so a score of exactly 70 returns False.', correct: true,
-          feedback: 'Yes. 70 > 70 is False, but the requirement says 70 passes. The comparison excludes the boundary value.' },
-        { id: 'c', text: 'The function should return the text "pass" instead of True.', correct: false,
-          feedback: 'The requirement asks for True or False, and the function does return those. Look at which input gets the wrong one.' }
+          feedback: 'Look at `is_passing(71)`: the program returns `True`, which meets the requirement. The problem is somewhere else.' },
+        { id: 'b', text: 'The `>` operator leaves out the cutoff itself, so a score of exactly 70 returns `False`.', correct: true,
+          feedback: '`70 > 70` is `False`, but the requirement says 70 passes. The comparison excludes the boundary value.' },
+        { id: 'c', text: 'The function should return the text `"pass"` instead of `True`.', correct: false,
+          feedback: 'The requirement asks for `True` or `False`, and the function does return those. Look at which input gets the wrong one.' }
       ]
     },
-    guidance: {
-      intro: 'This is a guided case. Narrow will walk you through each step: predict, run, compare, inspect, explain and fix.',
-      investigate: 'Pick a test, predict what the program will return, then run it. Compare three things: what the requirement expects, what you predicted, and what actually happened. Try all three scores.',
-      inspect: 'Click line 2 of the code to see the value of the comparison for each test you have run.',
-      cause: 'You found an input where the program and the requirement disagree. Now explain why.',
-      fix: 'Choose an operator for line 2, then run every test against it. A fix only counts when all three tests match the requirement.'
-    },
     summary: {
-      bug: 'score > 70 excludes the cutoff, so a score of exactly 70 returned False.',
-      fix: 'Changed > to >= on line 2, so the comparison includes 70.',
-      strategy: 'Boundary testing: when a requirement has a cutoff, test just below it, exactly at it and just above it. Bugs like this hide at the edge, and a test far from the cutoff (like 90) would not have revealed it.'
+      bug: '`score > 70` left out the cutoff, so a score of exactly 70 returned `False`.',
+      fix: 'Line 2 now uses `>=`, so a score of exactly 70 passes.',
+      strategy: 'When a requirement has a cutoff, test just below it, exactly at it and just above it. Bugs like this hide at the edge: a test far from the cutoff, like 90, would not have found it.'
     }
   };
 
@@ -103,8 +96,8 @@
     kind: 'independent',
     blurb: 'A total that comes up short. Work out which values the loop never reaches.',
     skill: 'Tracing loop indices',
-    requirement: 'total_scores(scores) should return the sum of every value in the list.',
-    report: 'Quiz totals are coming out too low. One student’s single quiz score of 5 shows a total of 0.',
+    requirement: '`total_scores(scores)` should return the sum of every value in the list.',
+    report: "Quiz totals are coming out too low. One student's single quiz score of 5 shows a total of 0.",
     functionName: 'total_scores',
     file: 'scores.py',
     predictionType: 'number',
@@ -139,54 +132,49 @@
             error: 'IndexError: list index out of range',
             // Frame where Python raises it, for the console traceback.
             trace: { line: 4, fn: 'total_scores', code: 'total += scores[i]' },
-            inspect: 'range(' + stop + ') reaches index ' + i + (i ? ' after adding ' + scores.join(' + ') : '') +
-              '. scores[' + i + '] does not exist (the last index is ' + (scores.length - 1) + '), so Python raises IndexError.'
+            inspect: '`range(' + stop + ')` reaches index ' + i + (i ? ' after adding ' + scores.join(' + ') : '') +
+              '. `scores[' + i + ']` does not exist (the last index is ' + (scores.length - 1) + '), so Python raises `IndexError`.'
           };
         }
         total += scores[i];
       }
+      var added = visited.map(function (k) { return scores[k]; });
       return {
         ok: true,
         display: py(total),
         visited: visited,
-        inspect: 'range(' + stop + ') visits ' + py(visited) +
-          (visited.length ? ', adding ' + visited.map(function (k) { return scores[k]; }).join(' + ') + ' = ' + total : ', so nothing is added and total stays 0')
+        inspect: '`range(' + stop + ')` ' + (visited.length
+          ? 'visits `' + py(visited) + '` and adds ' + added.join(' + ') + (added.length > 1 ? ' = ' + total : '') + '.'
+          : 'visits no indices, so nothing is added and `total` stays 0.')
       };
     },
     inspectTitle: 'Line 3: indices the loop visits',
-    inspectHelp: 'Line 3 decides which indices the loop visits. Each visited index i adds scores[i] to the total.',
+    inspectHelp: 'Line 3 decides which indices the loop visits. Each visited index `i` adds `scores[i]` to the total.',
     variants: [
       { id: 'len-1', code: 'range(len(scores) - 1)', explain: 'This is the original code. It stops one index early, so the last value is never added.' },
-      { id: 'len', code: 'range(len(scores))', explain: 'range(len(scores)) visits every index from 0 to the last one, so every value is added.' },
-      { id: 'len+1', code: 'range(len(scores) + 1)', explain: 'This visits one index past the end. scores[len(scores)] does not exist, so Python stops with IndexError: list index out of range.' }
+      { id: 'len', code: 'range(len(scores))', explain: '`range(len(scores))` visits every index from 0 to the last one, so every value is added.' },
+      { id: 'len+1', code: 'range(len(scores) + 1)', explain: 'This visits one index past the end. `scores[len(scores)]` does not exist, so Python stops with `IndexError: list index out of range`.' }
     ],
     hints: [
-      'Compare the values that were added with the values in the list.',
+      'Compare each total with its list. Which value is missing from each one?',
       'For a list of three items, which indices does the loop visit? Inspect line 3.',
-      'What happens when you subtract one from len(scores) before passing it to range?'
+      'What happens when you subtract one from `len(scores)` before passing it to `range`?'
     ],
     cause: {
-      prompt: 'What is causing the totals to come out low?',
+      prompt: 'Why do the totals come out too low?',
       options: [
-        { id: 'a', text: 'total should start at 1 instead of 0.', correct: false,
-          feedback: 'Starting at 1 would add an extra 1 to every total. For [5] the program returned 0: the loop never added anything.' },
-        { id: 'b', text: 'scores[i] reads the wrong item from the list.', correct: false,
+        { id: 'a', text: '`total` should start at 1 instead of 0.', correct: false,
+          feedback: 'Starting at 1 would add an extra 1 to every total. For `[5]` the program returned 0: the loop never added anything.' },
+        { id: 'b', text: '`scores[i]` reads the wrong item from the list.', correct: false,
           feedback: 'Each visited index does read the right item. Look at which indices are visited, and which are missing.' },
-        { id: 'c', text: 'range(len(scores) - 1) stops one index early, so the last value is never added.', correct: true,
-          feedback: 'Yes. For three items, range(2) visits 0 and 1 only. The last index is skipped every time.' }
+        { id: 'c', text: '`range(len(scores) - 1)` stops one index early, so the last value is never added.', correct: true,
+          feedback: 'For three items, `range(2)` visits 0 and 1 only. The last index is skipped every time.' }
       ]
     },
-    guidance: {
-      intro: 'This is an independent case. You get the same tools with less direction: hints are there if you need them.',
-      investigate: 'Predict, run and compare. Use any tests in any order.',
-      inspect: 'Line 3 can be inspected.',
-      cause: 'Explain the discrepancy.',
-      fix: 'Choose a range for line 3 and verify it against every test.'
-    },
     summary: {
-      bug: 'range(len(scores) - 1) stopped one index early, so the last value in every list was skipped.',
-      fix: 'Changed line 3 to range(len(scores)), which visits every index.',
-      strategy: 'Trace the indices: when a loop gives a wrong result, list the indices it actually visits and compare them with the items you expect. Small inputs like a one-item list expose loops that stop early or run past the end.'
+      bug: '`range(len(scores) - 1)` stopped one index early, so the last value in every list was skipped.',
+      fix: 'Line 3 now uses `range(len(scores))`, so every value is added.',
+      strategy: 'When a loop gives a wrong result, list the indices it actually visits and compare them with the items you expect. Small inputs, like a one-item list, show loops that stop early or run past the end.'
     }
   };
 
@@ -215,7 +203,7 @@
       hints: 0,
       inspected: false,
       cause: { answer: null, solved: false, attempts: [] },
-      fix: { choice: null, attempts: [] },
+      fix: { selected: null, attempts: [] },
       verified: false,
       completed: false,
       startedAt: (now || new Date()).toISOString()
@@ -254,24 +242,19 @@
     return entry;
   }
 
-  // Plain-language feedback that keeps prediction, requirement and actual output separate.
+  // Plain-language meaning of a run. The values sit next to it on screen, so it never repeats them.
+  // Returns a one-item array so callers reading [0] keep working.
   function feedbackFor(entry) {
-    var lines = [];
+    var meets = entry.meetsRequirement;
     if (entry.predictionMatched) {
-      lines.push('Your prediction was right: the program returned ' + entry.actual + '.');
-    } else if (entry.prediction === entry.expected) {
-      lines.push('You predicted what the requirement says (' + entry.expected + '), but the program returned ' + entry.actual + '.');
-    } else {
-      lines.push('The program returned ' + entry.actual + ', not ' + entry.prediction + '. When your prediction and the program disagree, that is useful evidence, not a failure.');
+      return [meets ? 'Your prediction was right, and this input behaves correctly.'
+        : 'You predicted the bug: the program gets this input wrong.'];
     }
-    if (entry.meetsRequirement) {
-      lines.push('That matches the requirement, so this input behaves correctly.');
-    } else if (entry.prediction === entry.expected && !entry.predictionMatched) {
-      lines.push('That gap between the requirement and the program is the bug to investigate.'); // first line already named the requirement
-    } else {
-      lines.push('The requirement expects ' + entry.expected + '. That gap between the requirement and the program is the bug to investigate.');
+    if (entry.prediction === entry.expected) {
+      return ['You expected what the requirement says. The program does something else, so this input shows the bug.'];
     }
-    return lines;
+    return [meets ? 'Your prediction was off, but the program gets this input right.'
+      : 'Your prediction was off, and the program gets this input wrong too.'];
   }
 
   function latestEvidence(run, testId) {
@@ -302,7 +285,7 @@
       return { testId: t.id, expected: t.expected, actual: r.display, error: r.error || null, trace: r.trace || null, pass: r.ok && r.display === t.expected };
     });
     var allPass = results.every(function (r) { return r.pass; });
-    run.fix.choice = variantId;
+    run.fix.selected = variantId;
     run.fix.attempts.push({ variant: variantId, allPass: allPass, results: results, at: (now || new Date()).toISOString() });
     if (allPass) run.verified = true;
     return { variant: variantId, allPass: allPass, results: results };

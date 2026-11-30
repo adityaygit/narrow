@@ -1,0 +1,33 @@
+/* Tour and one-time tips (js/app/tour.js): one accent ring around the region, a quiet card beside it. */
+.tour-ring {
+  position: fixed; z-index: 60; pointer-events: none;
+  border: 2px solid var(--accent);
+}
+/* The tour dims everything outside the ring with one spread shadow; tips don't dim. */
+.tour-ring.is-dim { box-shadow: 0 0 0 200vmax rgba(4, 4, 4, .7); }
+
+.tour-card {
+  position: fixed; z-index: 61; width: 320px; max-width: calc(100vw - 32px);
+  display: grid; gap: 4px; padding: 20px;
+}
+.tour-card.is-in { animation: tour-in .2s var(--ease) both; }
+@keyframes tour-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.tour-count { font-size: 12px; line-height: 20px; font-weight: 500; color: var(--faint); }
+.tour-title { font-size: 16px; line-height: 24px; font-weight: 500; color: var(--bright); }
+.tour-text { font-size: 14px; line-height: 20px; color: var(--muted); }
+.tour-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+
+.tour-card.is-tip { width: 280px; padding: 16px; }
+.tour-card.is-tip .tour-actions { margin-top: 8px; }
+
+/* Phone: the card docks to the bottom as a sheet. */
+.tour-card.is-sheet { top: auto; left: 16px; right: 16px; bottom: 16px; width: auto; max-width: none; }
+.tour-card.is-sheet.is-tip { padding: 12px 16px; }
+
+/* The ring is the one accent: the card's focused title shows focus by lifting the card's edge, not with a second orange box. */
+.tour-title:focus-visible { outline: none; }
+.tour-card:has(.tour-title:focus-visible) { border-color: var(--muted); box-shadow: 0 0 0 1px var(--muted); }
+
+/* [hidden] must win over display: grid, or an empty card stays on screen. */
+.tour-card[hidden], .tour-ring[hidden] { display: none; }
+.tour-card.is-sheet.is-top { top: 64px; bottom: auto; }

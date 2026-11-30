@@ -11,10 +11,13 @@
   <meta name="theme-color" content="#000000">
   <link rel="apple-touch-icon" href="assets/narrow-icon.png">
   <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="components.css">
   <link rel="stylesheet" href="landing.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">Skip to content</a>
+
   <header class="nav">
     <div class="nav-inner">
       <a class="nav-brand" href="#top" aria-label="Narrow, back to top">
@@ -24,256 +27,474 @@
         <a href="#how">How it works</a>
         <a href="#cases">Cases</a>
         <a href="#access">Accessibility</a>
+        <a href="README.md">README</a>
       </nav>
-      <a class="btn btn-nav" href="app.html#/library">Open Narrow</a>
+      <div class="nav-actions">
+        <a class="btn btn-dark" href="app.html#/library">Open app</a>
+        <a class="btn btn-accent" href="app.html#/case/missing-passing-score">Start case 1</a>
+      </div>
     </div>
   </header>
 
+  <!-- BaseHub's margin line: drawn by js/landing.js from real element positions, ≥1280px only -->
+  <div class="ml" aria-hidden="true">
+    <svg class="ml-svg"><path class="ml-path" d="" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+    <span class="ml-dot"></span>
+  </div>
+
   <main id="main" tabindex="-1">
     <section id="top" class="hero">
-      <div class="container hero-grid">
-        <div class="hero-text">
-          <p class="eyebrow">Debugging practice for Python beginners</p>
-          <h1>Find the bug by narrowing it down</h1>
-          <p class="lead">Each case is a short Python function that doesn't do what it should. Predict what it returns, run the tests, look inside the line that decides, then fix it and prove the fix.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="app.html#/case/missing-passing-score">Start case 1</a>
-            <a class="btn btn-secondary" href="#how">See how it works</a>
-          </div>
-          <p class="hero-meta"><span>No account</span> · <span>Progress stays on this device</span> · <span>2 curated cases</span></p>
-        </div>
+      <div class="container">
+        <p class="hero-tag">Debugging practice for Python beginners</p>
+        <h1 class="hero-title">Find the bug by narrowing it down</h1>
+        <p class="hero-sub">Short Python functions that don't do what they should. Predict what they return, run the tests, inspect the line that decides, then fix it and prove the fix.</p>
+        <a class="btn btn-accent btn-lg hero-cta" href="app.html#/case/missing-passing-score">Start case 1</a>
 
-        <figure class="hero-visual">
-          <div class="frame">
-            <div class="mock" role="img" aria-label="Narrow workspace showing case 1: line 2 of grading.py, return score > 70, is marked. The test is_passing(70) returned False, which breaks the requirement.">
-              <div class="mock-bar" aria-hidden="true">
-                <div class="mock-tabs">
-                  <span class="mock-tab is-active">grading.py</span>
-                </div>
-                <span class="mock-step">Step 3 of 6 · Run</span>
+        <div class="hero-stage">
+          <img class="hero-annot" src="assets/landing/annot-hero.png" alt="" aria-hidden="true" width="982" height="616">
+          <figure class="frame" role="img" aria-label="Narrow's case workspace for case 1, The missing passing score, partway through. The test is_passing(69) has run: you predicted False and the program returned False, which meets the requirement. Line 2 of grading.py, return score > 70, is inspected and shows 69 > 70 is False. The next step is to predict what is_passing(70) returns, then run it.">
+            <!-- A static copy of app.html#/case/missing-passing-score in one real state: test 1 run, tests 2 and 3 predicted True, line 2 inspected.
+                 Markup mirrors js/app/views-workspace.js, views-tests.js, views-panes.js and keyboard.js (kbdBar); text comes from js/cases.js. Update it when those change. -->
+            <div class="mk" aria-hidden="true">
+              <div class="mk-bar">
+                <span class="mk-back"><svg viewBox="0 0 16 16"><path d="M13 8H4M7.5 4.5L4 8l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Cases</span>
+                <span class="mk-title"><span class="mk-h1">The missing passing score</span><span class="mk-badge">Guided</span></span>
+                <ol class="mk-steps">
+                  <li class="is-done"><span class="b-step-num"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mk-step-l">Read</span></li>
+                  <li class="is-done"><span class="b-step-num"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mk-step-l">Predict</span></li>
+                  <li class="is-current"><span class="b-step-num">3</span><span class="mk-step-l">Run</span></li>
+                  <li class="is-done"><span class="b-step-num"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mk-step-l">Inspect</span></li>
+                  <li><span class="b-step-num">5</span><span class="mk-step-l">Explain</span></li>
+                  <li><span class="b-step-num">6</span><span class="mk-step-l">Fix &amp; verify</span></li>
+                </ol>
+                <span class="btn mk-ghost mk-restart">Restart</span>
               </div>
-              <div class="mock-body" aria-hidden="true">
-                <div class="mock-editor">
-                  <div class="mock-brief">
-                    <span class="mock-label">Requirement</span>
-                    <p>Scores of 70 or higher pass.</p>
+              <div class="mk-body">
+                <div class="mk-editor">
+                  <div class="mk-brief">
+                    <div class="b-panel"><p class="b-label">Requirement</p><p class="mk-req">Scores of 70 or higher pass. <code>is_passing(score)</code> should return <code>True</code> for a passing score and <code>False</code> otherwise.</p></div>
+                    <div class="b-panel mk-report"><p class="b-label">Bug report</p><p>A student scored exactly 70 and was told they failed. The teacher says 70 is a passing score.</p></div>
                   </div>
-                  <pre class="code"><span class="code-line"><span class="ln">1</span><span><span class="tk-kw">def</span> is_passing(score):</span></span><span class="code-line is-suspect"><span class="ln">2</span><span>    <span class="tk-kw">return</span> score &gt; 70</span></span></pre>
-                  <div class="mock-console">
-                    <span class="mock-label">Console</span>
-                    <pre class="console"><span class="cl cl-in">&gt;&gt;&gt; is_passing(70)</span><span class="cl cl-out">False</span><span class="cl cl-cm"># requirement: True · you predicted: True</span><span class="cl cl-in cl-prompt">&gt;&gt;&gt; <span class="caret"></span></span></pre>
+                  <div class="b-file">
+                    <div class="b-file-bar"><span class="b-file-tab">grading.py</span><span class="b-file-meta">Read-only</span></div>
+                    <div class="code b-code"><div class="code-line"><span class="ln">1</span><code><span class="tk-kw">def</span> is_passing<span class="tk-pn">(</span>score<span class="tk-pn">)</span><span class="tk-pn">:</span></code></div><div class="code-line is-suspect"><span class="ln">2</span><code>    <span class="tk-kw">return</span> score &gt; 70</code><span class="mk-itag"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Inspect</span><span class="kbd">I</span></span></div></div>
+                  </div>
+                  <div class="mk-inspect">
+                    <div class="mk-inspect-head"><p>Line 2: value of the comparison</p><span class="btn mk-ghost">Hide</span></div>
+                    <p class="mk-help">Line 2 compares the score with 70. The value of the comparison is what the function returns.</p>
+                    <ul class="b-panel mk-ilist">
+                      <li class="is-wide"><code>69 &gt; 70 → False</code></li>
+                      <li class="is-pending"><code>70</code><span>Run this test to see its value.</span></li>
+                      <li class="is-pending"><code>71</code><span>Run this test to see its value.</span></li>
+                    </ul>
                   </div>
                 </div>
-                <div class="mock-side">
-                  <div class="mock-side-tabs">
-                    <span class="is-active">Tests</span><span>Evidence</span><span>Hints</span>
+                <div class="mk-side">
+                  <div class="cb-bar mk-tabs"><div class="cb-tabs"><span class="cb-tab is-on">Tests</span><span class="cb-tab">Evidence<span class="mk-count">1</span></span><span class="cb-tab">Hints<span class="mk-count">0</span></span></div></div>
+                  <div class="mk-sbody">
+                    <div class="mk-prompt"><p class="b-label">Next step</p><p class="mk-prompt-t">Predict what <code>is_passing<span class="tk-pn">(</span>70<span class="tk-pn">)</span></code> returns, then run it.</p></div>
+                    <div class="mk-tests-head"><p>Tests</p></div>
+                    <ul class="mk-tests">
+                      <li class="mk-card">
+                        <div class="mk-card-head"><span class="kbd">1</span><code>is_passing<span class="tk-pn">(</span>69<span class="tk-pn">)</span></code><span class="mk-why">just below the cutoff</span><span class="mk-status"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Meets requirement</span></div>
+                        <dl class="b-out mk-out">
+                          <div class="cmp-row" data-row="req"><dt>Requirement</dt><dd>False</dd></div>
+                          <div class="cmp-row" data-row="pred" data-state="hit"><dt>You predicted</dt><dd>False <span class="cmp-flag">Matches program</span></dd></div>
+                          <div class="cmp-row" data-row="act" data-state="ok"><dt>Program returned</dt><dd>False</dd></div>
+                        </dl>
+                        <p class="b-note mk-fb">Your prediction was right, and this input behaves correctly.</p>
+                        <div><span class="btn mk-ghost">Run again</span></div>
+                      </li>
+                      <li class="mk-card is-active">
+                        <div class="mk-card-head"><span class="kbd">2</span><code>is_passing<span class="tk-pn">(</span>70<span class="tk-pn">)</span></code><span class="mk-why">exactly at the cutoff</span></div>
+                        <div class="mk-run">
+                          <div class="b-seg"><p class="mk-legend">Your prediction</p><div class="b-seg-options"><span class="is-on">True</span><span>False</span></div></div>
+                          <span class="btn btn-accent"><svg viewBox="0 0 16 16"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></svg>Run test<span class="kbd">↵</span></span>
+                        </div>
+                      </li>
+                    </ul>
                   </div>
-                  <ul class="mock-tests">
-                    <li class="is-ok">
-                      <span class="mt-call">is_passing(69)</span>
-                      <span class="mt-res">False</span>
-                      <span class="mt-flag"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Meets requirement</span>
-                    </li>
-                    <li class="is-bad is-active">
-                      <span class="mt-call">is_passing(70)</span>
-                      <span class="mt-res">False</span>
-                      <span class="mt-flag"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M4.5 4.5l7 7m0-7l-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Breaks requirement</span>
-                    </li>
-                    <li class="is-ok">
-                      <span class="mt-call">is_passing(71)</span>
-                      <span class="mt-res">True</span>
-                      <span class="mt-flag"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Meets requirement</span>
-                    </li>
-                  </ul>
-                  <div class="mock-keys"><span class="kbd">1</span><span class="kbd">2</span><span class="kbd">3</span> pick a test <span class="kbd">Enter</span> run</div>
+                  <div class="mk-kbar"><span><span class="kbd">1–3</span>pick test</span><span><span class="kbd">T</span><span class="kbd">F</span>predict</span><span><span class="kbd">↵</span>run</span><span><span class="kbd">I</span>inspect</span><span><span class="kbd">H</span>hint</span><span><span class="kbd">E</span>evidence</span><span class="btn mk-ghost mk-switch">Shortcuts on</span></div>
+                </div>
+                <div class="mk-console">
+                  <div class="mk-chead"><p>Console</p><span>Narrow reproduces this program exactly. You can't run your own code.</span></div>
+                  <div class="mk-cbody">
+                    <div><span class="mk-p">&gt;&gt;&gt;</span>is_passing<span class="tk-pn">(</span>69<span class="tk-pn">)</span></div>
+                    <div class="mk-o">False</div>
+                    <div class="mk-n"># requirement: False · you predicted: False · <span class="mk-ok">meets requirement</span></div>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-          <img class="annot-hero" src="assets/landing/annot-hero.png" alt="" aria-hidden="true">
-        </figure>
+          </figure>
+        </div>
+
+        <div class="facts">
+          <p class="facts-k">At a glance</p>
+          <ul class="facts-list">
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5L2.5 8l3 3.5M10.5 4.5l3 3.5-3 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>2 complete cases</li>
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>6-step method</li>
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.75" y="4.25" width="12.5" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 9.25h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Keyboard first</li>
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 13.5c.6-2.3 2.3-3.5 4.5-3.5s3.9 1.2 4.5 3.5M2.5 2.5l11 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>No account</li>
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.9 3.9l8.2 8.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>No network calls</li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <section id="idea">
+<section id="about" class="b-statement">
       <div class="container">
-        <div class="section-head" data-reveal>
-          <p class="eyebrow">Predict first</p>
-          <h2>Three answers, kept apart</h2>
-          <p class="lead">Narrow never blurs what the requirement says, what you expect and what the program actually returns. Try it on case 1.</p>
-        </div>
+        <h2 class="b-statement-text" data-reveal>Narrow is a debugging trainer for Python beginners. <span>Each case is one short function with one logical error, written so every result on screen is exact, and the method carries over to your own code.</span></h2>
+      </div>
+    </section>
 
-        <div class="compare" data-compare data-reveal>
-          <div class="compare-left">
-            <pre class="compare-code code"><span class="code-line"><span class="ln">1</span><span><span class="tk-kw">def</span> is_passing(score):</span></span><span class="code-line is-suspect"><span class="ln">2</span><span>    <span class="tk-kw">return</span> score &gt; 70</span></span></pre>
-            <div class="compare-controls">
-              <fieldset class="seg" data-compare-score>
+<section id="scope" class="section scope" aria-labelledby="scope-title">
+  <div class="container">
+    <h2 id="scope-title" class="sr-only">What Narrow is, and isn't</h2>
+    <div class="scope-grid">
+      <article class="scope-col" data-reveal>
+        <p class="scope-fig">FIG 0.1</p>
+        <div class="scope-art" aria-hidden="true"><svg viewBox="0 0 239.6 213" width="239.6" height="213" fill="none" stroke-linejoin="round" stroke-linecap="round" focusable="false"><path d="M215 163L131.9 211L131.9 205L215 157Z" class="side"/><path d="M2 136L131.9 211L131.9 205L2 130Z" class="side"/><path d="M85.1 82L215 157L131.9 205L2 130Z" class="top"/><path d="M88.6 98L149.2 133" class="mark"/><path d="M215 147L131.9 195L131.9 189L215 141Z" class="side"/><path d="M2 120L131.9 195L131.9 189L2 114Z" class="side"/><path d="M85.1 66L215 141L131.9 189L2 114Z" class="top"/><path d="M88.6 82L144 114" class="mark"/><path d="M237.6 144L154.4 192L154.4 186L237.6 138Z" class="side"/><path d="M24.5 117L154.4 192L154.4 186L24.5 111Z" class="side"/><path d="M107.7 63L237.6 138L154.4 186L24.5 111Z" class="top hot"/><path d="M111.1 79L161.3 108" class="mark"/><path d="M107.7 63L24.5 111" class="gutter"/><path d="M215 115L131.9 163L131.9 157L215 109Z" class="side"/><path d="M2 88L131.9 163L131.9 157L2 82Z" class="side"/><path d="M85.1 34L215 109L131.9 157L2 82Z" class="top"/><path d="M88.6 50L133.6 76" class="mark"/><path d="M215 99L131.9 147L131.9 141L215 93Z" class="side"/><path d="M2 72L131.9 147L131.9 141L2 66Z" class="side"/><path d="M85.1 18L215 93L131.9 141L2 66Z" class="top"/><path d="M88.6 34L128.4 57" class="mark"/><path d="M215 83L131.9 131L131.9 125L215 77Z" class="side"/><path d="M2 56L131.9 131L131.9 125L2 50Z" class="side"/><path d="M85.1 2L215 77L131.9 125L2 50Z" class="top"/><path d="M88.6 18L123.2 38" class="mark"/><path d="M85.1 50L215 125L131.9 173L2 98Z" class="ghost"/></svg></div>
+        <h3 class="scope-title">Exact, not a sandbox</h3>
+        <p class="scope-desc">Every program is written for its case and its behaviour is reproduced exactly. You can't run your own code.</p>
+      </article>
+      <article class="scope-col" data-reveal>
+        <p class="scope-fig">FIG 0.2</p>
+        <div class="scope-art" aria-hidden="true"><svg viewBox="0 0 324.4 195" width="324.4" height="195" fill="none" stroke-linejoin="round" stroke-linecap="round" focusable="false"><path d="M322.4 83L235.8 133L235.8 127L322.4 77Z" class="side"/><path d="M105.9 58L235.8 133L235.8 127L105.9 52Z" class="side"/><path d="M192.5 2L322.4 77L235.8 127L105.9 52Z" class="top"/><path d="M192.5 20L244.5 50" class="mark"/><path d="M180.4 27L258.3 72" class="mark"/><path d="M168.3 34L220.2 64" class="mark"/><path d="M228.9 93L228.9 101L254.9 100" class="check"/><path d="M218.5 143L131.9 193L131.9 187L218.5 137Z" class="side"/><path d="M2 118L131.9 193L131.9 187L2 112Z" class="side"/><path d="M88.6 62L218.5 137L131.9 187L2 112Z" class="top"/><path d="M88.6 80L140.6 110" class="mark"/><path d="M76.5 87L154.4 132" class="mark"/><path d="M64.4 94L116.3 124" class="mark"/><path d="M125 153L125 161L151 160" class="check"/></svg></div>
+        <h3 class="scope-title">Two cases, finished</h3>
+        <p class="scope-desc">Two complete cases instead of many thin ones.</p>
+      </article>
+      <article class="scope-col" data-reveal>
+        <p class="scope-fig">FIG 0.3</p>
+        <div class="scope-art" aria-hidden="true"><svg viewBox="0 0 367.7 258" width="367.7" height="258" fill="none" stroke-linejoin="round" stroke-linecap="round" focusable="false"><path d="M183.9 46L365.7 151L183.9 256L2 151Z" class="ghost"/><path d="M296.4 151L183.9 216L183.9 132L296.4 67Z" class="side"/><path d="M71.3 151L183.9 216L183.9 132L71.3 67Z" class="side"/><path d="M183.9 2L296.4 67L183.9 132L71.3 67Z" class="top"/><path d="M296.4 85L183.9 150" class="mark"/><path d="M71.3 85L183.9 150" class="mark"/><path d="M121.5 140L133.6 147L133.6 165L121.5 158Z" class="mark"/></svg></div>
+        <h3 class="scope-title">Local and private</h3>
+        <p class="scope-desc">No account, no server, no network calls. Progress stays in this browser on this device.</p>
+      </article>
+    </div>
+    <div class="scope-foot" data-reveal>
+      <p>Narrow has no AI features, and no learner testing has been done yet.</p>
+      <a class="scope-link" href="AI-USE.md">AI use record <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="idea" class="section">
+      <div class="container">
+        <p class="section-tag" data-reveal>Predict first</p>
+        <h2 class="section-title" data-reveal>Three answers, kept apart. Predict before you run anything.</h2>
+        <p class="section-desc" data-reveal>Narrow never blurs what the requirement says, what you expect and what the program actually returns. Try it on case 1.</p>
+
+        <div class="card b-compare" data-compare data-reveal>
+          <div class="b-compare-main">
+            <div class="b-file">
+              <div class="b-file-bar"><span class="b-file-tab">grading.py</span><span class="b-file-meta">Case 1 · The missing passing score</span></div>
+              <pre class="b-code code"><span class="code-line"><span class="ln">1</span><span><span class="tk-kw">def</span> is_passing(score):</span></span><span class="code-line is-suspect"><span class="ln">2</span><span>    <span class="tk-kw">return</span> score &gt; 70</span></span></pre>
+            </div>
+            <div class="b-controls">
+              <fieldset class="b-seg">
                 <legend>Score</legend>
-                <div class="seg-options">
+                <div class="b-seg-options">
                   <label><input type="radio" name="cmp-score" value="69"><span>69</span></label>
                   <label><input type="radio" name="cmp-score" value="70" checked><span>70</span></label>
                   <label><input type="radio" name="cmp-score" value="71"><span>71</span></label>
                 </div>
               </fieldset>
-              <fieldset class="seg" data-compare-pred>
+              <fieldset class="b-seg">
                 <legend>Your prediction</legend>
-                <div class="seg-options">
+                <div class="b-seg-options">
                   <label><input type="radio" name="cmp-pred" value="True"><span>True</span></label>
                   <label><input type="radio" name="cmp-pred" value="False"><span>False</span></label>
                 </div>
               </fieldset>
-              <button type="button" class="btn btn-primary" data-compare-run disabled>Run is_passing(70)</button>
+              <button type="button" class="btn btn-accent btn-lg b-run" data-compare-run disabled>Run is_passing(70)</button>
             </div>
           </div>
-          <div class="compare-right">
-            <dl class="compare-out" data-compare-out>
+          <div class="b-compare-side">
+            <dl class="b-out" data-compare-out>
               <div class="cmp-row" data-row="req"><dt>Requirement</dt><dd data-val>True</dd></div>
-              <div class="cmp-row" data-row="pred"><dt>Your prediction</dt><dd data-val>—</dd></div>
+              <div class="cmp-row" data-row="pred"><dt>You predicted</dt><dd data-val>—</dd></div>
               <div class="cmp-row" data-row="act"><dt>Program returned</dt><dd data-val>Not run yet</dd></div>
             </dl>
-            <p class="compare-note" data-compare-note aria-live="polite"></p>
+            <p class="b-note" data-compare-note aria-live="polite"></p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="how">
+<section id="how" class="section">
       <div class="container">
-        <div class="section-head" data-reveal>
-          <p class="eyebrow">How it works</p>
-          <h2>Six steps, the way developers debug</h2>
-          <p class="lead">Every case walks the same method, so the habit carries over to your own code</p>
-        </div>
-        <ol class="steps">
-          <li data-reveal><span class="step-num">01</span><h3>Read</h3><p>Start with the requirement and the bug report, not the code</p></li>
-          <li data-reveal><span class="step-num">02</span><h3>Predict</h3><p>Say what the function will return before you see it</p></li>
-          <li data-reveal><span class="step-num">03</span><h3>Run</h3><p>Run a test and compare the requirement, your prediction and the result</p></li>
-          <li data-reveal><span class="step-num">04</span><h3>Inspect</h3><p>Look inside the line that decides, for tests you have already run</p></li>
-          <li data-reveal><span class="step-num">05</span><h3>Explain</h3><p>Pick the cause that the evidence supports</p></li>
-          <li data-reveal><span class="step-num">06</span><h3>Fix &amp; verify</h3><p>Choose a fix, then run every test against it</p></li>
+        <p class="section-tag" data-reveal>How it works</p>
+        <h2 class="section-title" data-reveal>Six steps, the way developers debug.</h2>
+        <p class="section-desc" data-reveal>Every case walks the same method, so the habit carries over to your own code.</p>
+
+        <ol class="section-body b-steps">
+          <li class="card b-step" data-reveal>
+            <div class="b-step-head"><span class="b-step-num">1</span><div><h3>Read</h3><p>Start with the requirement and the bug report, not the code.</p></div></div>
+            <div class="b-vis" aria-hidden="true">
+              <div class="b-panel">
+                <span class="b-label">Requirement</span>
+                <p class="b-text">Scores of 70 or higher pass. <code>is_passing(score)</code> should return <code>True</code> for a passing score and <code>False</code> otherwise.</p>
+              </div>
+              <div class="b-panel b-report">
+                <span class="b-label">Bug report</span>
+                <p class="b-text">A student scored exactly 70 and was told they failed. The teacher says 70 is a passing score.</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="card b-step" data-reveal>
+            <div class="b-step-head"><span class="b-step-num">2</span><div><h3>Predict</h3><p>Say what the function will return before you see it.</p></div></div>
+            <div class="b-vis" aria-hidden="true">
+              <div class="b-panel">
+                <span class="b-label">Your prediction</span>
+                <p class="b-mono"><span class="b-bright">is_passing(70)</span> will return</p>
+                <div class="b-pills"><span class="b-pill is-on">True</span><span class="b-pill">False</span></div>
+                <p class="b-keys"><span class="kbd">T</span><span class="kbd">F</span> set a prediction</p>
+              </div>
+              <div class="b-panel b-dim">
+                <span class="b-label">Program</span>
+                <p class="b-mono">Run the test to find out</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="card b-step" data-reveal>
+            <div class="b-step-head"><span class="b-step-num">3</span><div><h3>Run</h3><p>Run a test and compare the requirement, your prediction and the result.</p></div></div>
+            <div class="b-vis" aria-hidden="true">
+              <pre class="b-console code"><span class="b-in">&gt;&gt;&gt; is_passing(69)</span>
+<span class="b-outv">False</span>
+<span class="tk-cm"># requirement: False · you predicted: False · meets requirement</span>
+<span class="b-in">&gt;&gt;&gt; is_passing(70)</span>
+<span class="b-outv">False</span>
+<span class="tk-cm"># requirement: True · you predicted: True · breaks requirement</span>
+<span class="b-in">&gt;&gt;&gt; is_passing(71)</span>
+<span class="b-outv">True</span>
+<span class="tk-cm"># requirement: True · you predicted: True · meets requirement</span></pre>
+            </div>
+          </li>
+
+          <li class="card b-step" data-reveal>
+            <div class="b-step-head"><span class="b-step-num">4</span><div><h3>Inspect</h3><p>Look inside the line that decides, for tests you have already run.</p></div></div>
+            <div class="b-vis" aria-hidden="true">
+              <div class="b-panel b-flush">
+                <pre class="b-code code"><span class="code-line"><span class="ln">1</span><span><span class="tk-kw">def</span> is_passing(score):</span></span><span class="code-line is-suspect"><span class="ln">2</span><span>    <span class="tk-kw">return</span> score &gt; 70</span></span></pre>
+              </div>
+              <div class="b-panel">
+                <span class="b-label">Line 2: value of the comparison</span>
+                <ul class="b-trace code">
+                  <li><span>score &gt; 70</span></li>
+                  <li><span class="b-arrow">→</span><span>70 &gt; 70</span></li>
+                  <li><span class="b-arrow">→</span><span class="b-bright">False</span></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li class="card b-step" data-reveal>
+            <div class="b-step-head"><span class="b-step-num">5</span><div><h3>Explain</h3><p>Pick the cause that the evidence supports.</p></div></div>
+            <div class="b-vis" aria-hidden="true">
+              <ul class="b-options">
+                <li><span class="b-radio"></span>Scores above 70 are being marked as failing.</li>
+                <li class="is-on"><span class="b-radio"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>The &gt; operator leaves out the cutoff itself, so a score of exactly 70 returns False.</li>
+                <li><span class="b-radio"></span>The function should return the text "pass" instead of True.</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="card b-step" data-reveal>
+            <div class="b-step-head"><span class="b-step-num">6</span><div><h3>Fix &amp; verify</h3><p>Choose a fix, then run every test against it.</p></div></div>
+            <div class="b-vis" aria-hidden="true">
+              <div class="b-pills b-ops code"><span class="b-pill">&gt;</span><span class="b-pill is-on">&gt;=</span><span class="b-pill">&lt;</span><span class="b-pill">&lt;=</span></div>
+              <ul class="b-results">
+                <li><span class="code">is_passing(69)</span><span class="code b-bright">False</span><span class="b-pass"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Pass</span></li>
+                <li><span class="code">is_passing(70)</span><span class="code b-bright">True</span><span class="b-pass"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Pass</span></li>
+                <li><span class="code">is_passing(71)</span><span class="code b-bright">True</span><span class="b-pass"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Pass</span></li>
+              </ul>
+            </div>
+          </li>
         </ol>
       </div>
     </section>
 
-    <section id="cases">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <p class="eyebrow">Cases</p>
-          <h2>Two cases to start</h2>
-          <p class="lead">Each case is one short function with one logical error. The daily pick rotates between these two by date; new cases are not added daily.</p>
-        </div>
-        <div class="case-grid">
-          <article class="case-card" data-case="missing-passing-score" data-reveal>
-            <pre class="case-code code" aria-label="Case 1 code"><span class="code-line"><span class="ln">1</span><span><span class="tk-kw">def</span> is_passing(score):</span></span><span class="code-line is-suspect"><span class="ln">2</span><span>    <span class="tk-kw">return</span> score &gt; 70</span></span></pre>
-            <div class="case-body">
-              <p class="case-meta">grading.py · Guided · Boundary testing</p>
-              <h3>The missing passing score</h3>
-              <p>A grading helper fails a student who met the cutoff. Find the score it gets wrong.</p>
-              <div class="case-foot">
-                <span class="case-status" data-case-status="missing-passing-score">Not started</span>
-                <a class="btn btn-secondary" href="app.html#/case/missing-passing-score" aria-label="Open case 1, The missing passing score">Open case</a>
-              </div>
-            </div>
-          </article>
-          <article class="case-card" data-case="skipped-score" data-reveal>
-            <pre class="case-code code" aria-label="Case 2 code"><span class="code-line"><span class="ln">1</span><span><span class="tk-kw">def</span> total_scores(scores):</span></span><span class="code-line"><span class="ln">2</span><span>    total = 0</span></span><span class="code-line is-suspect"><span class="ln">3</span><span>    <span class="tk-kw">for</span> i <span class="tk-kw">in</span> <span class="tk-bi">range</span>(<span class="tk-bi">len</span>(scores) - 1):</span></span><span class="code-line"><span class="ln">4</span><span>        total += scores[i]</span></span><span class="code-line"><span class="ln">5</span><span>    <span class="tk-kw">return</span> total</span></span></pre>
-            <div class="case-body">
-              <p class="case-meta">scores.py · Independent · Tracing loop indices</p>
-              <h3>The skipped score</h3>
-              <p>A total that comes up short. Work out which values the loop never reaches.</p>
-              <div class="case-foot">
-                <span class="case-status" data-case-status="skipped-score">Not started</span>
-                <a class="btn btn-secondary" href="app.html#/case/skipped-score" aria-label="Open case 2, The skipped score">Open case</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="access">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <p class="eyebrow">Accessibility</p>
-          <h2>Works with a keyboard and a screen reader</h2>
-          <p class="lead">Narrow is built from native controls, so nothing needs a mouse</p>
-        </div>
-        <ul class="feature-rows">
-          <li data-reveal>
-            <h3>Keyboard first</h3>
-            <div>
-              <p>Every control is a real button, link or input. Inside a case, shortcuts are shown as keycaps.</p>
-              <p class="kbd-row" aria-label="Shortcuts: 1, 2, 3 pick a test; T and F set a prediction; Enter runs; I inspects; H shows a hint; E opens evidence">
-                <span class="kbd-group" aria-hidden="true"><span class="kbd">1</span><span class="kbd">2</span><span class="kbd">3</span> test</span>
-                <span class="kbd-group" aria-hidden="true"><span class="kbd">T</span><span class="kbd">F</span> predict</span>
-                <span class="kbd-group" aria-hidden="true"><span class="kbd">Enter</span> run</span>
-                <span class="kbd-group" aria-hidden="true"><span class="kbd">I</span> inspect</span>
-                <span class="kbd-group" aria-hidden="true"><span class="kbd">H</span> hint</span>
-                <span class="kbd-group" aria-hidden="true"><span class="kbd">E</span> evidence</span>
-              </p>
-            </div>
-          </li>
-          <li data-reveal><h3>Screen readers</h3><p>Results, hints and fix checks are announced through a live region, and focus moves to each new screen's heading</p></li>
-          <li data-reveal><h3>Reduced motion</h3><p>With reduced motion turned on, every animation and transition is switched off</p></li>
-          <li data-reveal><h3>Not colour alone</h3><p>Pass and fail always carry text and an icon, not just green or red</p></li>
-          <li data-reveal><h3>No account</h3><p>There is nothing to sign up for</p></li>
-          <li data-reveal><h3>Your device only</h3><p>Progress is saved in this browser on this device. Nothing is sent anywhere.</p></li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="scope">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <p class="eyebrow">Scope</p>
-          <h2>What Narrow is, and isn't</h2>
-        </div>
-        <div class="scope-grid">
-          <div class="card" data-reveal>
-            <h3>It is</h3>
-            <ul class="scope-list is-yes">
-              <li>A trainer for logical errors in short Python functions</li>
-              <li>Two complete, curated cases</li>
-              <li>A local web app with no server and no network calls</li>
-            </ul>
+<section id="cases" class="section cases" aria-labelledby="cases-title">
+  <div class="container">
+    <p class="section-tag" data-reveal>Cases</p>
+    <h2 id="cases-title" class="section-title" data-reveal>Two cases to start. Each one is a short function with one logical error.</h2>
+    <p class="section-desc" data-reveal>Case 1 walks you through each step. Case 2 gives you the same tools with less direction.</p>
+    <div class="section-body">
+      <div class="card cb" data-cb data-reveal>
+        <div class="cb-bar">
+          <div class="cb-tabs" role="tablist" aria-label="Case files">
+            <button class="cb-tab" type="button" role="tab" id="cb-tab-1" aria-controls="cb-panel-1" aria-selected="true"><svg class="cb-ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 1.75h5.25L12.25 4.75v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M9 1.75v3.25h3.25" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>grading.py</button>
+            <button class="cb-tab" type="button" role="tab" id="cb-tab-2" aria-controls="cb-panel-2" aria-selected="false" tabindex="-1"><svg class="cb-ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 1.75h5.25L12.25 4.75v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M9 1.75v3.25h3.25" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>scores.py</button>
           </div>
-          <div class="card" data-reveal>
-            <h3>It isn't</h3>
-            <ul class="scope-list is-no">
-              <li>A Python interpreter. The programs are curated, so you can't run your own code</li>
-              <li>A course with proven results. No learner testing has been done yet</li>
-              <li>An AI tutor. Narrow has no AI features</li>
+          <button class="cb-copy" type="button" data-cb-copy hidden><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.25" y="5.25" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10.75 5.25V3.75a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h1.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span data-cb-copy-label>Copy</span></button>
+        </div>
+      <div class="cb-panel" id="cb-panel-1" role="tabpanel" aria-labelledby="cb-tab-1" tabindex="0">
+        <div class="cb-main">
+          <pre class="cb-code code" aria-label="The missing passing score, Python code"><span class="code-line"><span class="ln">1</span><span class="tk-kw">def</span> is_passing(score):</span><span class="code-line is-suspect"><span class="ln">2</span>    <span class="tk-kw">return</span> score &gt; 70</span></pre>
+          <div class="cb-meta">
+            <p class="cb-kind">Case 1 · Guided · Boundary testing</p>
+            <h3 class="cb-title">The missing passing score</h3>
+            <p class="cb-blurb">A grading helper fails a student who met the cutoff. Find the score it gets wrong.</p>
+            <ul class="cb-tests" aria-label="Tests">
+              <li><code>is_passing(69)</code><span>expects <code>False</code></span></li>
+              <li><code>is_passing(70)</code><span>expects <code>True</code></span></li>
+              <li><code>is_passing(71)</code><span>expects <code>True</code></span></li>
             </ul>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section id="start">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <h2>Three tests, one bug</h2>
-          <p class="lead">Begin with the missing passing score, the guided case</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="app.html#/case/missing-passing-score">Start case 1</a>
-            <a class="btn btn-secondary" href="app.html#/library">Browse cases</a>
-          </div>
+        <div class="cb-foot">
+          <a class="cb-link" href="app.html#/case/missing-passing-score"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Open case</a>
+          <span class="cb-link cb-status"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="5.25" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 5v3.25l2 1.25" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><span data-case-status="missing-passing-score">Not started</span></span>
         </div>
       </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="assets/narrow-wordmark.png" alt="Narrow" width="60" height="20">
-        <p>A debugging trainer for Python beginners</p>
+      <div class="cb-panel" id="cb-panel-2" role="tabpanel" aria-labelledby="cb-tab-2" tabindex="0">
+        <div class="cb-main">
+          <pre class="cb-code code" aria-label="The skipped score, Python code"><span class="code-line"><span class="ln">1</span><span class="tk-kw">def</span> total_scores(scores):</span><span class="code-line"><span class="ln">2</span>    total = 0</span><span class="code-line is-suspect"><span class="ln">3</span>    <span class="tk-kw">for</span> i <span class="tk-kw">in</span> <span class="tk-bi">range</span>(<span class="tk-bi">len</span>(scores) - 1):</span><span class="code-line"><span class="ln">4</span>        total += scores[i]</span><span class="code-line"><span class="ln">5</span>    <span class="tk-kw">return</span> total</span></pre>
+          <div class="cb-meta">
+            <p class="cb-kind">Case 2 · Independent · Tracing loop indices</p>
+            <h3 class="cb-title">The skipped score</h3>
+            <p class="cb-blurb">A total that comes up short. Work out which values the loop never reaches.</p>
+            <ul class="cb-tests" aria-label="Tests">
+              <li><code>total_scores([4, 7, 3])</code><span>expects <code>14</code></span></li>
+              <li><code>total_scores([5])</code><span>expects <code>5</code></span></li>
+              <li><code>total_scores([2, 8])</code><span>expects <code>10</code></span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="cb-foot">
+          <a class="cb-link" href="app.html#/case/skipped-score"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Open case</a>
+          <span class="cb-link cb-status"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="5.25" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 5v3.25l2 1.25" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><span data-case-status="skipped-score">Not started</span></span>
+        </div>
       </div>
-      <nav class="footer-links" aria-label="Footer">
-        <a href="app.html#/library">Open the app</a>
-        <a href="README.md">README</a>
-        <a href="AI-USE.md">AI use record</a>
-      </nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="access" class="section access" aria-labelledby="access-title">
+  <div class="container">
+    <h2 id="access-title" class="section-title access-title" data-reveal>Works with a keyboard and a screen reader.</h2>
+    <p class="section-desc" data-reveal>Narrow is built from native controls, so nothing needs a mouse.</p>
+    <div class="fl" data-fl>
+      <ul class="fl-list" role="tablist" aria-orientation="vertical" aria-label="Accessibility features">
+          <li role="presentation"><button class="fl-item" type="button" role="tab" id="fl-tab-1" aria-controls="fl-panel-1" aria-selected="true">Keyboard first</button></li>
+          <li role="presentation"><button class="fl-item" type="button" role="tab" id="fl-tab-2" aria-controls="fl-panel-2" aria-selected="false" tabindex="-1">Screen readers</button></li>
+          <li role="presentation"><button class="fl-item" type="button" role="tab" id="fl-tab-3" aria-controls="fl-panel-3" aria-selected="false" tabindex="-1">Reduced motion</button></li>
+          <li role="presentation"><button class="fl-item" type="button" role="tab" id="fl-tab-4" aria-controls="fl-panel-4" aria-selected="false" tabindex="-1">Not colour alone</button></li>
+          <li role="presentation"><button class="fl-item" type="button" role="tab" id="fl-tab-5" aria-controls="fl-panel-5" aria-selected="false" tabindex="-1">No account</button></li>
+          <li role="presentation"><button class="fl-item" type="button" role="tab" id="fl-tab-6" aria-controls="fl-panel-6" aria-selected="false" tabindex="-1">Your device only</button></li>
+      </ul>
+      <div class="card fl-preview" data-reveal>
+        <div class="fl-panel" id="fl-panel-1" role="tabpanel" aria-labelledby="fl-tab-1">
+          <div class="fl-scene" aria-hidden="true">
+            <div class="fl-keys">
+              <div class="fl-key-row"><span class="kbd fl-kbd">1</span><span class="kbd fl-kbd">2</span><span class="kbd fl-kbd">3</span><span>Pick a test</span></div>
+              <div class="fl-key-row"><span class="kbd fl-kbd">T</span><span class="kbd fl-kbd">F</span><span>Set a prediction</span></div>
+              <div class="fl-key-row"><span class="kbd fl-kbd">Enter</span><span>Run the test</span></div>
+              <div class="fl-key-row"><span class="kbd fl-kbd">I</span><span>Inspect the line</span></div>
+              <div class="fl-key-row"><span class="kbd fl-kbd">H</span><span>Show a hint</span></div>
+              <div class="fl-key-row"><span class="kbd fl-kbd">E</span><span>Open the evidence</span></div>
+            </div>
+          </div>
+          <div class="fl-caption"><h3>Keyboard first</h3><p>Every control is a real button, link or input. Inside a case, shortcuts are shown as keycaps. You can turn them off.</p></div>
+        </div>
+        <div class="fl-panel" id="fl-panel-2" role="tabpanel" aria-labelledby="fl-tab-2">
+          <div class="fl-scene" aria-hidden="true">
+            <div class="fl-log">
+              <p class="fl-log-head"><code>aria-live="polite"</code></p>
+              <p class="fl-log-row"><span class="fl-log-time">is_passing(70)</span>Program returned False. Breaks requirement.</p>
+              <p class="fl-log-row is-dim"><span class="fl-log-time">focus</span>Moved to the heading of the new screen</p>
+            </div>
+          </div>
+          <div class="fl-caption"><h3>Screen readers</h3><p>Results, hints and fix checks are announced through a live region, and focus moves to each new screen's heading.</p></div>
+        </div>
+        <div class="fl-panel" id="fl-panel-3" role="tabpanel" aria-labelledby="fl-tab-3">
+          <div class="fl-scene" aria-hidden="true">
+            <div class="fl-setting">
+              <div><p class="fl-setting-name">Reduce motion</p><p class="fl-setting-sub">System setting</p></div>
+              <span class="fl-switch is-on"><span></span></span>
+              <p class="fl-setting-state">On: animations and transitions are off</p>
+            </div>
+          </div>
+          <div class="fl-caption"><h3>Reduced motion</h3><p>Narrow follows your system setting. With reduced motion on, every animation and transition is switched off.</p></div>
+        </div>
+        <div class="fl-panel" id="fl-panel-4" role="tabpanel" aria-labelledby="fl-tab-4">
+          <div class="fl-scene" aria-hidden="true">
+            <ul class="fl-tests">
+              <li class="is-ok"><code>is_passing(69)</code><code>False</code><span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Meets requirement</span></li>
+              <li class="is-bad"><code>is_passing(70)</code><code>False</code><span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 4.5l7 7m0-7l-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Breaks requirement</span></li>
+              <li class="is-ok"><code>is_passing(71)</code><code>True</code><span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Meets requirement</span></li>
+            </ul>
+          </div>
+          <div class="fl-caption"><h3>Not colour alone</h3><p>Pass and fail always carry text and an icon, not just green or red.</p></div>
+        </div>
+        <div class="fl-panel" id="fl-panel-5" role="tabpanel" aria-labelledby="fl-tab-5">
+          <div class="fl-scene" aria-hidden="true">
+            <div class="fl-topbar">
+              <img src="assets/narrow-wordmark.png" alt="" width="60" height="20">
+              <span class="fl-topbar-links"><span>Home</span><span>Cases</span></span>
+              <span class="fl-topbar-status">Saved on this device only</span>
+            </div>
+            <p class="fl-note">No sign-in, no email, no profile.</p>
+          </div>
+          <div class="fl-caption"><h3>No account</h3><p>There is nothing to sign up for. Open the app and start a case.</p></div>
+        </div>
+        <div class="fl-panel" id="fl-panel-6" role="tabpanel" aria-labelledby="fl-tab-6">
+          <div class="fl-scene" aria-hidden="true">
+            <div class="fl-store">
+              <p class="fl-store-key"><code>localStorage["narrow:progress"]</code></p>
+              <p class="fl-store-row"><span>Stored in</span><span>This browser</span></p>
+              <p class="fl-store-row"><span>Sent to a server</span><span>Never</span></p>
+              <p class="fl-store-row"><span>Account needed</span><span>No</span></p>
+            </div>
+          </div>
+          <div class="fl-caption"><h3>Your device only</h3><p>Progress is saved in this browser on this device. Nothing is sent anywhere.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="start" class="section start" aria-labelledby="start-title">
+  <div class="container">
+    <div class="card pc" data-reveal>
+      <div class="pc-main">
+        <p class="pc-eyebrow">Case 1 · Guided</p>
+        <h2 id="start-title" class="pc-title">Three tests, one bug</h2>
+        <div class="pc-actions">
+          <a class="btn btn-lg btn-accent" href="app.html#/case/missing-passing-score">Start case 1</a>
+          <a class="btn btn-lg btn-dark" href="app.html#/library">All cases</a>
+        </div>
+      </div>
+      <ul class="pc-grid">
+        <li><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2.25h5L12 4.75v9H4.5z"/><path d="M9.25 2.25v2.75H12"/><path d="M6.5 8.5h3.5M6.5 10.75h2"/></svg><span>2 complete cases</span></li>
+        <li><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.75 4h10.5M2.75 8h10.5M2.75 12h10.5"/><circle cx="5" cy="4" r=".9" fill="currentColor"/></svg><span>6-step method</span></li>
+        <li><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="5.5" r="2.5"/><path d="M3.25 13.5c.6-2.4 2.5-3.75 4.75-3.75s4.15 1.35 4.75 3.75"/><path d="M2.5 2.5l11 11"/></svg><span>No account</span></li>
+        <li><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5.75"/><path d="M2.25 8h11.5M8 2.25c1.6 1.6 2.4 3.5 2.4 5.75S9.6 12.15 8 13.75M8 2.25C6.4 3.85 5.6 5.75 5.6 8s.8 4.15 2.4 5.75"/><path d="M3 3l10 10"/></svg><span>No network calls</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+  <a class="band" href="app.html#/case/missing-passing-score">Start with case 1 · three tests, one bug <span aria-hidden="true">→</span></a>
+
+  <footer class="foot">
+    <div class="container">
+      <div class="foot-row">
+        <a class="foot-mark" href="#top" aria-label="Narrow, back to top"><img src="assets/narrow-icon.png" alt="" width="48" height="48"></a>
+        <nav class="foot-links" aria-label="Footer">
+          <a href="#top">Home</a>
+          <a href="app.html#/library">Open app</a>
+          <a href="#cases">Cases</a>
+          <a href="README.md">README</a>
+          <a href="AI-USE.md">AI use record</a>
+        </nav>
+      </div>
+      <p class="foot-copy">© 2026 Narrow · Debugging practice for Python beginners</p>
       <!-- TEAM / SCHOOL / COMPETITION: pending from the team — do not invent -->
     </div>
   </footer>

@@ -1,0 +1,61 @@
+/* Case summary screen: section tag, two-tone statement (landing #about), the fix, evidence, then the
+   landing pricing card (#start) as "Next case". */
+.summary { padding-block: 32px 80px; }
+.summary .back { display: flex; width: max-content; }
+.summary-statement { margin-top: 24px; }
+.summary-card { margin-top: 32px; padding: 24px; }
+.summary-card + .summary-card { margin-top: 16px; }
+.summary-card > .b-label { margin-bottom: 12px; }
+.summary-next { margin-top: 16px; }
+/* two facts, stacked in one narrow column (the landing's grid holds four) */
+.summary-next .pc-grid { grid-template-columns: minmax(0, 1fr); width: min(320px, 40%); }
+.summary-next .pc-grid li:nth-child(even) { border-left: 0; border-top: 1px solid var(--border); }
+
+/* the fix: diff on the left, what was wrong on the right */
+.summary-fix { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+.diff { padding-block: 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--void); font-size: 13px; line-height: 24px; overflow-x: auto; }
+.diff-line { display: flex; gap: 12px; padding-inline: 12px; white-space: pre; }
+.diff-line > span:first-child { flex: none; width: 8px; }
+.diff-del { box-shadow: inset 2px 0 0 var(--bad); }
+.diff-del > span:first-child { color: var(--bad-text); }
+.diff-del code { color: var(--muted); }
+.diff-add { box-shadow: inset 2px 0 0 var(--good); }
+.diff-add > span:first-child { color: var(--good); }
+
+/* evidence */
+.summary-table td { white-space: nowrap; }
+.summary-table .status { margin-left: 8px; vertical-align: top; }
+.summary-stats { margin-top: 16px; font-size: 13px; line-height: 20px; color: var(--faint); }
+
+/* next case: quiet text links beside the one primary */
+.summary-link {
+  display: inline-flex; align-items: center; height: 36px; padding: 0 8px; border: 0; background: none;
+  font: 500 14px/20px var(--font); letter-spacing: -0.03em; color: var(--muted); cursor: pointer;
+  transition: color .15s var(--ease);
+}
+.summary-link:hover { color: var(--bright); }
+
+.summary-resume { margin-top: 24px; }
+
+@media (max-width: 1024px) {
+  .summary-table td { white-space: normal; }
+}
+@media (max-width: 720px) {
+  .summary { padding-block: 24px 64px; }
+  .summary-card { padding: 20px; }
+  .summary-fix { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  /* phone: each test becomes a stacked block, no table overflow */
+  .summary-table thead { display: none; }
+  .summary-table, .summary-table tbody, .summary-table tr { display: block; }
+  .summary-table tr { padding-block: 12px; border-bottom: 1px solid var(--border); }
+  .summary-table tr:first-child { padding-top: 0; }
+  .summary-table tr:last-child { padding-bottom: 0; border-bottom: 0; }
+  .summary-table th, .summary-table td { display: block; padding: 2px 0; border: 0; }
+  .summary-table th { padding-bottom: 6px; }
+  .summary-table td { position: relative; padding-left: 112px; }
+  .summary-table td::before { content: attr(data-label); position: absolute; left: 0; font-family: var(--font); font-size: 12px; color: var(--faint); }
+  .summary-link { padding-inline: 0; }
+  .summary-table .status { display: flex; margin: 2px 0 0; }
+  .summary-next { min-height: 0; }
+  .summary-next .pc-grid { display: none; }
+}

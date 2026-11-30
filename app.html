@@ -4,37 +4,50 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Narrow is an interactive debugging trainer for beginner Python programmers.">
+  <meta name="description" content="Narrow is debugging practice for Python beginners.">
   <title>Narrow</title>
   <link rel="icon" type="image/png" href="assets/narrow-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#000000">
   <link rel="apple-touch-icon" href="assets/narrow-icon.png">
   <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="styles-ide.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="css/app-shell.css">
+  <link rel="stylesheet" href="css/library.css">
+  <link rel="stylesheet" href="css/progress.css">
+  <link rel="stylesheet" href="css/intro.css">
+  <link rel="stylesheet" href="css/workspace.css">
+  <link rel="stylesheet" href="css/tests.css">
+  <link rel="stylesheet" href="css/fix.css">
+  <link rel="stylesheet" href="css/panes.css">
+  <link rel="stylesheet" href="css/summary.css">
+  <link rel="stylesheet" href="css/tour.css">
+  <link rel="stylesheet" href="css/python.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="topbar">
-    <a class="brand" href="#/library" aria-label="Narrow, case library">
-      <img src="assets/narrow-wordmark.png" alt="Narrow" width="2172" height="724">
-    </a>
-    <nav class="topnav" aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="#/library" data-nav="library">Cases</a>
-      <a href="#/welcome" data-nav="welcome">How it works</a>
-    </nav>
-    <p class="save-status" id="save-status" role="status"></p>
-    <button type="button" class="btn btn-ghost account-btn" id="account-btn" hidden>Sign in</button>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#/library" aria-label="Narrow, Cases">
+        <img src="assets/narrow-wordmark.png" alt="Narrow" width="72" height="24">
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="#/library" data-nav="library">Cases</a>
+      </nav>
+      <div class="nav-actions">
+        <p class="save-status" id="save-status"></p>
+      </div>
+    </div>
   </header>
-  <div id="storage-banner" class="storage-banner" hidden>
-    Your browser is blocking local storage, so progress only lasts until you close or reload this tab.
+  <div id="storage-banner" class="container" hidden>
+    <p class="card storage-banner">Your browser is blocking local storage, so progress only lasts until you close or reload this tab.</p>
   </div>
   <main id="main" tabindex="-1"></main>
   <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
-  <dialog id="confirm" class="dialog" aria-labelledby="confirm-title" aria-describedby="confirm-body">
+  <dialog id="confirm" class="dialog card" aria-labelledby="confirm-title" aria-describedby="confirm-body">
     <form method="dialog">
       <h2 id="confirm-title"></h2>
       <p id="confirm-body"></p>
@@ -45,36 +58,22 @@
     </form>
   </dialog>
 
-  <dialog id="account" class="dialog" aria-labelledby="account-title">
-    <h2 id="account-title">Sync your progress</h2>
-    <div id="account-out">
-      <p>Sign in with your email to keep your streak and cases in step across devices. Without signing in, Narrow still saves everything in this browser.</p>
-      <form novalidate>
-        <label for="account-email">Email</label>
-        <input id="account-email" type="email" autocomplete="email" required>
-        <div class="dialog-actions">
-          <button type="button" class="btn btn-ghost" id="account-close">Close</button>
-          <button type="submit" class="btn btn-primary">Email me a link</button>
-        </div>
-      </form>
-    </div>
-    <div id="account-in" hidden>
-      <p>Signed in as <strong id="account-who"></strong>. Progress syncs after every step.</p>
-      <div class="dialog-actions">
-        <button type="button" class="btn btn-ghost" onclick="this.closest('dialog').close()">Close</button>
-        <button type="button" class="btn btn-danger" id="account-signout">Sign out</button>
-      </div>
-    </div>
-    <p id="account-msg" role="status"></p>
-  </dialog>
-
   <noscript><p class="noscript">Narrow needs JavaScript enabled to run.</p></noscript>
   <script src="js/cases.js"></script>
   <script src="js/progress.js"></script>
-  <script src="js/app.js"></script>
-  <script src="js/vendor/supabase.js"></script>
-  <script src="js/config.js"></script>
-  <script src="js/sync.js"></script>
+  <script src="js/app/core.js"></script>
+  <script src="js/app/views-library.js"></script>
+  <script src="js/app/views-progress.js"></script>
+  <script src="js/app/views-intro.js"></script>
+  <script src="js/app/views-workspace.js"></script>
+  <script src="js/app/views-tests.js"></script>
+  <script src="js/app/views-fix.js"></script>
+  <script src="js/app/views-panes.js"></script>
+  <script src="js/app/views-summary.js"></script>
+  <script src="js/app/keyboard.js"></script>
+  <script src="js/app/tour.js"></script>
+  <script src="js/app/views-python.js"></script>
+  <script src="js/app/boot.js"></script>
   <script>if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

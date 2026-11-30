@@ -1,0 +1,59 @@
+/* Tests panel: next-step prompt, test cards, prediction controls, the landing's requirement / prediction / program rows. */
+.prompt { display: grid; gap: 0; }
+.prompt .b-label { margin-bottom: 4px; }
+.prompt-t { font-size: 16px; line-height: 24px; color: var(--bright); text-wrap: pretty; }
+.prompt-t code { font-size: inherit; }
+.side-body .prompt { padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+
+.tests .section-head { margin-bottom: 12px; }
+.test-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.test-card { display: grid; gap: 16px; padding: 20px; background: var(--base); border: 1px solid var(--border); border-radius: 12px; transition: border-color .15s var(--ease); }
+.test-card.is-active { border-color: var(--iron); }
+.test-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.test-call { font-size: 14px; line-height: 20px; color: var(--bright); }
+.test-why { font-size: 13px; line-height: 20px; color: var(--faint); }
+.test-head .status { margin-left: auto; }
+
+.test-run { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.test-run .btn-primary, .test-run .btn-secondary { margin-left: auto; }
+.test-card.is-active .kbd-enter { display: inline-flex; }
+
+/* number prediction: the .b-seg well, 8px radius */
+.tc-num { display: grid; }
+.tc-num label { margin-bottom: 8px; font-size: 13px; line-height: 1.4; font-weight: 500; color: var(--muted); }
+.tc-input {
+  width: 144px; height: 36px; padding: 0 12px; border: 1px solid var(--muted); border-radius: 8px; background: var(--void);
+  font: 400 13px/18px var(--mono); letter-spacing: 0; color: var(--bright); transition: border-color .15s var(--ease);
+}
+.tc-input:hover { border-color: var(--ash); }
+.tc-input::placeholder { color: var(--faint); }
+
+.field-error { font-size: 13px; line-height: 20px; color: var(--bad-text); }
+.field-error:empty { display: none; }
+
+/* after a run: the program row is always a real result here, so its value is bright (the landing dims it until run) */
+.tc-out .cmp-row[data-row="act"] dd { color: var(--bright); }
+.tc-out .cmp-row { padding-block: 8px; }
+.tc-out dd { font-size: 14px; line-height: 20px; }
+.tc-out .cmp-row:first-child { padding-top: 0; }
+.tc-out .cmp-row:last-child { padding-bottom: 0; }
+.tc-feedback { color: var(--muted); }
+.test-card.is-fresh .cmp-row { animation: b-rise .3s var(--ease) both; }
+.test-card.is-fresh .cmp-row:nth-child(2) { animation-delay: .06s; }
+.test-card.is-fresh .cmp-row:nth-child(3) { animation-delay: .12s; }
+
+@media (max-width: 1024px) {
+  .side-body .test-card { padding: 16px; }
+}
+@media (max-width: 720px) {
+  .test-run .btn-primary, .test-run .btn-secondary { margin-left: 0; width: 100%; }
+  .side-body .test-card { padding: 16px 0 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: transparent; }
+  .test-card.is-active .kbd-enter { display: none; }
+  .tc-input { width: 100%; }
+  .test-card .b-seg-options { display: flex; }
+  .test-card .b-seg { flex: 1 1 100%; }
+  .test-card .b-seg label { flex: 1; text-align: center; }
+}
+
+/* Shortcuts off: hide single-key keycaps; Enter keycaps stay because Enter still works. */
+.kbd-off main .kbd:not(.kbd-enter, .kbd-bar .kbd, [data-action="verify"] .kbd) { display: none; }

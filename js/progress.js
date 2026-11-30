@@ -1,4 +1,4 @@
-/* Narrow progress: local calendar dates, streaks, daily rotation and device-only storage.
+/* Narrow progress: local calendar dates, streaks and device-only storage.
    Dates are handled as local calendar keys (YYYY-MM-DD). Day arithmetic goes through
    new Date(y, m, d + n), never "+ 24 hours", so daylight saving and month/year
    boundaries are handled by the calendar itself. */
@@ -25,11 +25,6 @@
   function addDays(key, n) { var p = parts(key); return dateKey(new Date(p.y, p.m, p.d + n, 12)); }
   // Integer day number of a calendar date, independent of time zone and DST.
   function dayNumber(key) { var p = parts(key); return Math.round(Date.UTC(p.y, p.m, p.d) / 86400000); }
-
-  function featuredIndex(count, todayKey) {
-    var n = dayNumber(todayKey) % count;
-    return n < 0 ? n + count : n;
-  }
 
   function freshState() {
     return { version: VERSION, welcomed: false, history: [], runs: {} };
@@ -135,12 +130,13 @@
       },
       clear: function () {
         memory = null;
-        if (available) { try { storage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ } }
+        // Also after a quota error turned saving off: the old save is still on disk.
+        try { if (storage) storage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
       }
     };
   }
 
-  // Combines this device's progress with the synced copy so neither loses completions.
+  // Combines this device's progress with the synced copy so neither loses completions (used by js/sync.js).
   // History is a union; for each case in progress the run with more evidence wins (ties keep a).
   function mergeStates(a, b) {
     a = migrate(a); b = migrate(b);
@@ -171,7 +167,6 @@
     isValidKey: isValidKey,
     addDays: addDays,
     dayNumber: dayNumber,
-    featuredIndex: featuredIndex,
     freshState: freshState,
     migrate: migrate,
     mergeStates: mergeStates,

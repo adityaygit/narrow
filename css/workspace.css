@@ -1,0 +1,114 @@
+/* Workspace frame: bar, step tracker, editor pane, inspect panel, side pane, tabs, shortcut bar and the pane layout. */
+/* ---------- bar ---------- */
+.workspace { padding-top: 24px; padding-bottom: 64px; }
+.ws-bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto auto; grid-template-areas: "back title steps tour restart"; align-items: center; gap: 16px; padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--border); }
+.ws-bar .back { grid-area: back; margin: 0; }
+.ws-title { grid-area: title; display: flex; align-items: center; gap: 12px; min-width: 0; }
+.ws-title h1 { font-size: 18px; line-height: 1.3; font-weight: 500; letter-spacing: -0.03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ws-title .badge { flex: none; }
+.ws-restart { grid-area: restart; }
+.ws-tour { grid-area: tour; }
+
+/* ---------- step tracker: the landing's .b-step-num boxes ---------- */
+.ws-steps { grid-area: steps; display: flex; align-items: center; gap: 12px; }
+.ws-step { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 20px; font-weight: 500; color: var(--faint); white-space: nowrap; transition: color .15s var(--ease); }
+.ws-step .b-step-num { width: 28px; height: 28px; font-size: 13px; color: var(--faint); transition: background-color .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease); }
+.ws-step .b-step-num .i { width: 14px; height: 14px; }
+.ws-step.is-done { color: var(--muted); }
+.ws-step.is-done .b-step-num { color: var(--ash); }
+.ws-step.is-current { color: var(--bright); }
+.ws-step.is-current .b-step-num { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.ws-step.just-done .b-step-num { animation: step-in .3s var(--ease) both; }
+@keyframes step-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* ---------- editor pane: brief, file, inspect ---------- */
+.ws-editor { display: grid; grid-auto-rows: max-content; gap: 16px; align-content: start; padding: 20px; }
+.ws-brief { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ws-brief .b-label { margin-bottom: 4px; }
+.ws-req { font-size: 14px; line-height: 21px; color: var(--bright); }
+.ws-report { font-size: 14px; line-height: 21px; color: var(--muted); }
+
+.ws-file .b-code { padding: 12px 0; font-size: 13px; line-height: 24px; }
+.ws-file .code-line { line-height: 24px; }
+.ws-file.is-running .code-line { animation: exec .3s var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms); }
+@keyframes exec { from { opacity: .35; } to { opacity: 1; } }
+
+.ws-inspect { display: grid; gap: 8px; animation: fade .2s var(--ease) both; }
+.ws-inspect-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ws-inspect-head h2 { font-size: 14px; line-height: 21px; font-weight: 500; color: var(--bright); }
+.ws-inspect-help { font-size: 13px; line-height: 20px; color: var(--muted); }
+.ws-inspect-list { padding: 0 12px; }
+.ws-inspect-list li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--border); }
+.ws-inspect-list li:first-child { border-top: 0; }
+.ws-inspect-list li.is-wide { grid-template-columns: minmax(0, 1fr); }
+.ws-inspect-in { font-size: 13px; line-height: 20px; color: var(--faint); }
+.ws-inspect-v { font: 400 13px/20px var(--mono); letter-spacing: 0; font-variant-ligatures: none; color: var(--bright); }
+.ws-inspect-v.is-prose { font: 400 13px/20px var(--font); letter-spacing: -0.03em; color: var(--ash); }
+.ws-inspect-list li.is-pending .ws-inspect-v { font-family: var(--font); letter-spacing: -0.03em; color: var(--faint); }
+.inspect-tag .kbd { margin-left: 4px; }
+.kbd-enter { display: none; margin-left: 4px; }
+
+/* ---------- side pane: the landing's .cb-tab bar ---------- */
+.pane-side { display: flex; flex-direction: column; }
+.ws-tabs { flex: none; padding: 0 12px; }
+.ws-tab { min-width: 0; }
+.ws-tab-count { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 8px; border: 1px solid var(--border); border-radius: 9999px; background: var(--base); font: 400 11px/1 var(--mono); letter-spacing: 0; color: var(--muted); }
+.ws-tab[aria-selected="true"] .ws-tab-count { color: var(--bright); }
+.side-body { padding: 20px; display: grid; gap: 16px; align-content: start; }
+.side-body.is-switching { animation: fade .15s var(--ease) both; }
+.side-body .panel { background: transparent; border: 0; border-radius: 0; padding: 20px 0 0; border-top: 1px solid var(--border); }
+.side-body > .panel:first-child { border-top: 0; padding-top: 0; }
+.kbd-bar { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 8px 20px; border-top: 1px solid var(--border); font-size: 12px; line-height: 20px; color: var(--faint); }
+.kbd-bar > span { display: inline-flex; align-items: center; }
+.kbd-bar .kbd { margin-right: 6px; }
+.kbd-bar .kbd + .kbd { margin-left: -2px; }
+.kbd-bar .kbd-switch { margin-left: auto; }
+
+/* ---------- desktop: full-height editor shell under the 48px nav ---------- */
+@media (min-width: 1025px) {
+  /* The editor shell is full-bleed, so the nav drops its 1148px cap and lines up with the shell's 20px edge. */
+  body:has(.workspace.ide) .nav-inner { max-width: none; padding-inline: 20px; }
+  /* The page is one viewport tall: nav, the storage banner when shown, then the shell takes what is left. */
+  body:has(.workspace.ide) { height: 100dvh; display: flex; flex-direction: column; }
+  body:has(.workspace.ide) > * { flex: none; }
+  body:has(.workspace.ide) main { flex: 1; min-height: 0; }
+  body:has(.workspace.ide) main > .screen { height: 100%; }
+  body:has(.workspace.ide) #storage-banner { max-width: none; padding-inline: 20px; }
+  .workspace.ide { max-width: none; padding: 0; display: flex; flex-direction: column; height: 100%; }
+  .workspace.ide .ws-bar { flex: none; padding: 12px 20px; margin: 0; }
+  /* The console is a fixed band; the editor pane above it scrolls, so it never covers the inspect panel. */
+  .ide-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(400px, 1fr); grid-template-rows: minmax(0, 1fr) minmax(168px, 24%); grid-template-areas: "editor side" "console side"; }
+  /* position: relative keeps absolutely placed .sr-only text inside the scrolling panes from stretching the page. */
+  .pane { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
+  .pane-scroll { position: relative; }
+  .pane-editor { grid-area: editor; background: var(--void); border-right: 1px solid var(--border); }
+  .pane-side { grid-area: side; background: var(--base); }
+  .pane-console { grid-area: console; border-right: 1px solid var(--border); border-top: 1px solid var(--border); }
+  .pane-scroll { flex: 1; min-height: 0; overflow: auto; }
+}
+
+/* ---------- tablet and phone: panes stack as cards ---------- */
+@media (max-width: 1024px) {
+  .ws-bar { grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: "back title tour restart" "steps steps steps steps"; }
+  .ws-steps { gap: 8px; }
+  .ide-body { display: flex; flex-direction: column; gap: 16px; }
+  .pane { background: var(--base); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .pane-scroll { overflow: visible; }
+  .console-body.pane-scroll { max-height: 360px; overflow: auto; }
+}
+@media (max-width: 720px) {
+  .ws-bar { gap: 12px; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "back tour restart" "title title title" "steps steps steps"; }
+  .ws-bar .back { justify-self: start; }
+  .ws-title { flex-wrap: wrap; }
+  .ws-title h1 { white-space: normal; }
+  .ws-editor, .side-body { padding: 16px; }
+  .ws-brief { grid-template-columns: minmax(0, 1fr); }
+  .ws-inspect-list li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  /* Only a very narrow phone needs to scroll the tabs; the active tab's 1px underline overhang would otherwise add a scrollbar at tablet widths. */
+  .ws-tabs { overflow-x: auto; }
+  /* Labels collapse to screen-reader text; the current step keeps its name on screen. */
+  .ws-step:not(.is-current) .ws-step-l { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  /* Touch layout: no shortcut bar and no keycaps. */
+  .kbd-bar, .fx-options .kbd, .btn .kbd, .test-head .kbd, .kbd-enter, .test-card.is-active .kbd-enter, .inspect-tag .kbd, .inspect-tag span { display: none; }
+  .inspect-tag { margin-left: 8px; }
+}
