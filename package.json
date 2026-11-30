@@ -1,0 +1,9 @@
+{
+  "name": "narrow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Narrow: an interactive debugging trainer for beginner Python programmers.",
+  "scripts": {
+    "test": "node --test"
+  }
+}

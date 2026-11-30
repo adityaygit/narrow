@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Narrow is debugging practice for Python beginners. Predict what a short function returns, run the tests, inspect the line that decides, then fix it and prove the fix.">
+  <title>Narrow: find the bug by narrowing it down</title>
+  <link rel="icon" type="image/png" href="assets/narrow-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#000000">
+  <link rel="apple-touch-icon" href="assets/narrow-icon.png">
+  <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#top" aria-label="Narrow, back to top">
+        <img src="assets/narrow-wordmark.png" alt="Narrow" width="72" height="24">
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#cases">Cases</a>
+        <a href="#access">Accessibility</a>
+      </nav>
+      <a class="btn btn-nav" href="app.html#/library">Open Narrow</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">Debugging practice for Python beginners</p>
+          <h1>Find the bug by narrowing it down</h1>
+          <p class="lead">Each case is a short Python function that doesn't do what it should. Predict what it returns, run the tests, look inside the line that decides, then fix it and prove the fix.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="app.html#/case/missing-passing-score">Start case 1</a>
+            <a class="btn btn-secondary" href="#how">See how it works</a>
+          </div>
+          <p class="hero-meta"><span>No account</span> · <span>Progress stays on this device</span> · <span>2 curated cases</span></p>
+        </div>
+
+        <figure class="hero-visual">
+          <div class="frame">
+            <div class="mock" role="img" aria-label="Narrow workspace showing case 1: line 2 of grading.py, return score > 70, is marked. The test is_passing(70) returned False, which breaks the requirement.">
+              <div class="mock-bar" aria-hidden="true">
+                <div class="mock-tabs">
+                  <span class="mock-tab is-active">grading.py</span>
+                </div>
+                <span class="mock-step">Step 3 of 6 · Run</span>
+              </div>
+              <div class="mock-body" aria-hidden="true">
+                <div class="mock-editor">
+                  <div class="mock-brief">
+                    <span class="mock-label">Requirement</span>
+                    <p>Scores of 70 or higher pass.</p>
+                  </div>
+                  <pre class="code"><span class="code-line"><span class="ln">1</span><span><span class="tk-kw">def</span> is_passing(score):</span></span><span class="code-line is-suspect"><span class="ln">2</span><span>    <span class="tk-kw">return</span> score &gt; 70</span></span></pre>
+                  <div class="mock-console">
+                    <span class="mock-label">Console</span>
+                    <pre class="console"><span class="cl cl-in">&gt;&gt;&gt; is_passing(70)</span><span class="cl cl-out">False</span><span class="cl cl-cm"># requirement: True · you predicted: True</span><span class="cl cl-in cl-prompt">&gt;&gt;&gt; <span class="caret"></span></span></pre>
+                  </div>
+                </div>
+                <div class="mock-side">
+                  <div class="mock-side-tabs">
+                    <span class="is-active">Tests</span><span>Evidence</span><span>Hints</span>
+                  </div>
+                  <ul class="mock-tests">
+                    <li class="is-ok">
+                      <span class="mt-call">is_passing(69)</span>
+                      <span class="mt-res">False</span>
+                      <span class="mt-flag"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Meets requirement</span>
+                    </li>
+                    <li class="is-bad is-active">
+                      <span class="mt-call">is_passing(70)</span>
+                      <span class="mt-res">False</span>
+                      <span class="mt-flag"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M4.5 4.5l7 7m0-7l-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Breaks requirement</span>
+                    </li>
+                    <li class="is-ok">
+                      <span class="mt-call">is_passing(71)</span>
+                      <span class="mt-res">True</span>
+                      <span class="mt-flag"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Meets requirement</span>
+                    </li>
+                  </ul>
+                  <div class="mock-keys"><span class="kbd">1</span><span class="kbd">2</span><span class="kbd">3</span> pick a test <span class="kbd">Enter</span> run</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <img class="annot-hero" src="assets/landing/annot-hero.png" alt="" aria-hidden="true">
+        </figure>
+      </div>
+    </section>
+
+    <section id="idea">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Predict first</p>
+          <h2>Three answers, kept apart</h2>
+          <p class="lead">Narrow never blurs what the requirement says, what you expect and what the program actually returns. Try it on case 1.</p>
+        </div>
+
+        <div class="compare" data-compare data-reveal>
+          <div class="compare-left">
+            <pre class="compare-code code"><span class="code-line"><span class="ln">1</span><span><span class="tk-kw">def</span> is_passing(score):</span></span><span class="code-line is-suspect"><span class="ln">2</span><span>    <span class="tk-kw">return</span> score &gt; 70</span></span></pre>
+            <div class="compare-controls">
+              <fieldset class="seg" data-compare-score>
+                <legend>Score</legend>
+                <div class="seg-options">
+                  <label><input type="radio" name="cmp-score" value="69"><span>69</span></label>
+                  <label><input type="radio" name="cmp-score" value="70" checked><span>70</span></label>
+                  <label><input type="radio" name="cmp-score" value="71"><span>71</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="seg" data-compare-pred>
+                <legend>Your prediction</legend>
+                <div class="seg-options">
+                  <label><input type="radio" name="cmp-pred" value="True"><span>True</span></label>
+                  <label><input type="radio" name="cmp-pred" value="False"><span>False</span></label>
+                </div>
+              </fieldset>
+              <button type="button" class="btn btn-primary" data-compare-run disabled>Run is_passing(70)</button>
+            </div>
+          </div>
+          <div class="compare-right">
+            <dl class="compare-out" data-compare-out>
+              <div class="cmp-row" data-row="req"><dt>Requirement</dt><dd data-val>True</dd></div>
+              <div class="cmp-row" data-row="pred"><dt>Your prediction</dt><dd data-val>—</dd></div>
+              <div class="cmp-row" data-row="act"><dt>Program returned</dt><dd data-val>Not run yet</dd></div>
+            </dl>
+            <p class="compare-note" data-compare-note aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">How it works</p>
+          <h2>Six steps, the way developers debug</h2>
+          <p class="lead">Every case walks the same method, so the habit carries over to your own code</p>
+        </div>
+        <ol class="steps">
+          <li data-reveal><span class="step-num">01</span><h3>Read</h3><p>Start with the requirement and the bug report, not the code</p></li>
+          <li data-reveal><span class="step-num">02</span><h3>Predict</h3><p>Say what the function will return before you see it</p></li>
+          <li data-reveal><span class="step-num">03</span><h3>Run</h3><p>Run a test and compare the requirement, your prediction and the result</p></li>
+          <li data-reveal><span class="step-num">04</span><h3>Inspect</h3><p>Look inside the line that decides, for tests you have already run</p></li>
+          <li data-reveal><span class="step-num">05</span><h3>Explain</h3><p>Pick the cause that the evidence supports</p></li>
+          <li data-reveal><span class="step-num">06</span><h3>Fix &amp; verify</h3><p>Choose a fix, then run every test against it</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="cases">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Cases</p>
+          <h2>Two cases to start</h2>
+          <p class="lead">Each case is one short function with one logical error. The daily pick rotates between these two by date; new cases are not added daily.</p>
+        </div>
+        <div class="case-grid">
+          <article class="case-card" data-case="missing-passing-score" data-reveal>
+            <pre class="case-code code" aria-label="Case 1 code"><span class="code-line"><span class="ln">1</span><span><span class="tk-kw">def</span> is_passing(score):</span></span><span class="code-line is-suspect"><span class="ln">2</span><span>    <span class="tk-kw">return</span> score &gt; 70</span></span></pre>
+            <div class="case-body">
+              <p class="case-meta">grading.py · Guided · Boundary testing</p>
+              <h3>The missing passing score</h3>
+              <p>A grading helper fails a student who met the cutoff. Find the score it gets wrong.</p>
+              <div class="case-foot">
+                <span class="case-status" data-case-status="missing-passing-score">Not started</span>
+                <a class="btn btn-secondary" href="app.html#/case/missing-passing-score" aria-label="Open case 1, The missing passing score">Open case</a>
+              </div>
+            </div>
+          </article>
+          <article class="case-card" data-case="skipped-score" data-reveal>
+            <pre class="case-code code" aria-label="Case 2 code"><span class="code-line"><span class="ln">1</span><span><span class="tk-kw">def</span> total_scores(scores):</span></span><span class="code-line"><span class="ln">2</span><span>    total = 0</span></span><span class="code-line is-suspect"><span class="ln">3</span><span>    <span class="tk-kw">for</span> i <span class="tk-kw">in</span> <span class="tk-bi">range</span>(<span class="tk-bi">len</span>(scores) - 1):</span></span><span class="code-line"><span class="ln">4</span><span>        total += scores[i]</span></span><span class="code-line"><span class="ln">5</span><span>    <span class="tk-kw">return</span> total</span></span></pre>
+            <div class="case-body">
+              <p class="case-meta">scores.py · Independent · Tracing loop indices</p>
+              <h3>The skipped score</h3>
+              <p>A total that comes up short. Work out which values the loop never reaches.</p>
+              <div class="case-foot">
+                <span class="case-status" data-case-status="skipped-score">Not started</span>
+                <a class="btn btn-secondary" href="app.html#/case/skipped-score" aria-label="Open case 2, The skipped score">Open case</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="access">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Accessibility</p>
+          <h2>Works with a keyboard and a screen reader</h2>
+          <p class="lead">Narrow is built from native controls, so nothing needs a mouse</p>
+        </div>
+        <ul class="feature-rows">
+          <li data-reveal>
+            <h3>Keyboard first</h3>
+            <div>
+              <p>Every control is a real button, link or input. Inside a case, shortcuts are shown as keycaps.</p>
+              <p class="kbd-row" aria-label="Shortcuts: 1, 2, 3 pick a test; T and F set a prediction; Enter runs; I inspects; H shows a hint; E opens evidence">
+                <span class="kbd-group" aria-hidden="true"><span class="kbd">1</span><span class="kbd">2</span><span class="kbd">3</span> test</span>
+                <span class="kbd-group" aria-hidden="true"><span class="kbd">T</span><span class="kbd">F</span> predict</span>
+                <span class="kbd-group" aria-hidden="true"><span class="kbd">Enter</span> run</span>
+                <span class="kbd-group" aria-hidden="true"><span class="kbd">I</span> inspect</span>
+                <span class="kbd-group" aria-hidden="true"><span class="kbd">H</span> hint</span>
+                <span class="kbd-group" aria-hidden="true"><span class="kbd">E</span> evidence</span>
+              </p>
+            </div>
+          </li>
+          <li data-reveal><h3>Screen readers</h3><p>Results, hints and fix checks are announced through a live region, and focus moves to each new screen's heading</p></li>
+          <li data-reveal><h3>Reduced motion</h3><p>With reduced motion turned on, every animation and transition is switched off</p></li>
+          <li data-reveal><h3>Not colour alone</h3><p>Pass and fail always carry text and an icon, not just green or red</p></li>
+          <li data-reveal><h3>No account</h3><p>There is nothing to sign up for</p></li>
+          <li data-reveal><h3>Your device only</h3><p>Progress is saved in this browser on this device. Nothing is sent anywhere.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="scope">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Scope</p>
+          <h2>What Narrow is, and isn't</h2>
+        </div>
+        <div class="scope-grid">
+          <div class="card" data-reveal>
+            <h3>It is</h3>
+            <ul class="scope-list is-yes">
+              <li>A trainer for logical errors in short Python functions</li>
+              <li>Two complete, curated cases</li>
+              <li>A local web app with no server and no network calls</li>
+            </ul>
+          </div>
+          <div class="card" data-reveal>
+            <h3>It isn't</h3>
+            <ul class="scope-list is-no">
+              <li>A Python interpreter. The programs are curated, so you can't run your own code</li>
+              <li>A course with proven results. No learner testing has been done yet</li>
+              <li>An AI tutor. Narrow has no AI features</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="start">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2>Three tests, one bug</h2>
+          <p class="lead">Begin with the missing passing score, the guided case</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="app.html#/case/missing-passing-score">Start case 1</a>
+            <a class="btn btn-secondary" href="app.html#/library">Browse cases</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/narrow-wordmark.png" alt="Narrow" width="60" height="20">
+        <p>A debugging trainer for Python beginners</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="app.html#/library">Open the app</a>
+        <a href="README.md">README</a>
+        <a href="AI-USE.md">AI use record</a>
+      </nav>
+      <!-- TEAM / SCHOOL / COMPETITION: pending from the team — do not invent -->
+    </div>
+  </footer>
+
+  <script src="js/cases.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/landing.js"></script>
+  <script>if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
