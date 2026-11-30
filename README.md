@@ -4,7 +4,7 @@ Narrow is an interactive debugging trainer for beginners who already know Python
 
 It is a static web app with no AI features, live at https://narrow-app-two.vercel.app. It installs as an offline app (PWA). The curated cases need no network. The optional **Python practice** screen (`#/python/<case>`, linked from each case intro and summary) runs real Python with Pyodide in a Web Worker. It loads Pyodide from jsDelivr the first time, stops any run that takes longer than 3 seconds, and never changes progress or streaks.
 
-Account sync (`js/sync.js`, Supabase magic-link sign-in) is built but switched off until `js/config.js` has a Supabase URL and anon key. The table and row-level security are in `supabase/migrations/`. Deploy with `vercel deploy --prod`, and bump `VERSION` in `sw.js` whenever a cached file changes.
+Account sync (`js/sync.js`, Supabase magic-link sign-in) is built but switched off until `js/config.js` has a Supabase URL and anon key. The table and row-level security are in `supabase/migrations/`. The source lives at https://github.com/adityaygit/narrow, connected to the Vercel project `narrow-app`. A push to `main` deploys to production, and other branches and pull requests get preview URLs. Bump `VERSION` in `sw.js` whenever a cached file changes, or installed copies keep the old files.
 
 ## Run it
 
