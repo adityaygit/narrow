@@ -4,6 +4,8 @@
   var A = window.NarrowApp;
   var esc = A.esc, prose = A.prose, ICON = A.ICON, plural = A.plural, caseUrl = A.caseUrl, highlight = A.highlight, caseStatus = A.caseStatus, backLink = A.backLink, status = A.status, C = A.C;
 
+  // The summary after a verified fix: the bug, the evidence that showed it, a before and after view of the
+  // fixed line, and a strategy for finding this kind of bug in the learner's own code.
   function viewSummary(c, run) {
     var attempts = (run.fix && run.fix.attempts) || [];
     var winning = attempts.filter(function (a) { return a.allPass; })[0];
@@ -82,6 +84,7 @@
       '</div>';
   }
 
+  // Back to work, used only by the guard above when a summary is reached without a passing fix.
   A.actions['summary-resume'] = function (c, run) {
     run.phase = run.cause && run.cause.solved ? 'fix' : 'investigate';
     A.save(); A.lastRoute = null; A.render();

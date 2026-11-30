@@ -1,6 +1,29 @@
 /* Narrow landing page. Rebuilt to match basehub.com (structure, components, type) with two Linear sections
    (the two-tone statement and the FIG triptych). Shared tokens and components live in base.css. */
 
+/* Landing-only colours, kept as custom properties so the light theme can change them (base.css has the rest). */
+:root {
+  --hero-band: rgb(1, 1, 1);  /* BaseHub's hero band, a touch darker than the page */
+  --dot: #3a3a3a;             /* the pointer-trail dots, drawn by js/landing.js */
+  --scene: #080808;           /* behind the FIG line drawings */
+  --art-line: #4a4a4a; --art-side: #070707; --art-top: #0c0c0c; --art-hot: #6e6e6e;
+  --art-mark: #5c5c5c; --art-ghost: #3a3a3a; --art-check: #8a8a8a;
+}
+:root[data-theme="light"] {
+  --hero-band: #efefec;
+  --dot: #b4b4ae;
+  --scene: #efefec;
+  --art-line: #a8a8a2; --art-side: #e6e6e1; --art-top: #f4f4f1; --art-hot: #77776f;
+  --art-mark: #8c8c85; --art-ghost: #c2c2bc; --art-check: #5f5f59;
+}
+/* The approved logo files have black backgrounds; in light mode they show as black tiles (see base.css). */
+:root[data-theme="light"] .foot-mark img,
+:root[data-theme="light"] .fl-topbar img { mix-blend-mode: normal; border-radius: 6px; }
+/* The hand-drawn note is orange on black and uses a screen blend to drop the black. On a light page the
+   colours are flipped and turned back round the colour wheel (black becomes white, orange stays orange),
+   and a multiply blend drops the white instead. */
+:root[data-theme="light"] .hero-annot { mix-blend-mode: multiply; filter: invert(1) hue-rotate(180deg); }
+
 /* ===== Agent A: nav, hero + bleeding frame, margin line, facts strip, band, footer (basehub.com @1440) ===== */
 /* ---------- hero: tag 118 · h1 166 · sub 246 · button ~330 · frame 426 (y at 1440) ---------- */
 .hero { padding-top: 70px; overflow-x: clip; }
@@ -75,7 +98,7 @@
 .mk .code-line { display: flex; align-items: center; line-height: 24px; color: var(--bright); }
 .mk .code-line code { flex: 1; }
 .mk .code-line .ln { width: 48px; padding-right: 16px; }
-.mk .code-line.is-suspect { background: rgba(255, 255, 255, .04); } /* the app's inspected-line fill (app-shell.css) */
+.mk .code-line.is-suspect { background: var(--hover-fill); } /* the app's inspected-line fill (app-shell.css) */
 .mk-itag { display: inline-flex; align-items: center; gap: 4px; margin-left: 16px; font: 400 12px/1 var(--font); color: var(--faint); }
 .mk-itag .kbd { margin-left: 4px; }
 .mk-inspect { display: grid; gap: 8px; }
@@ -150,7 +173,7 @@
 /* ---------- margin line ---------- */
 .ml { display: none; }
 @media (min-width: 1280px) {
-  .ml { display: block; position: absolute; top: 0; left: 0; width: 100%; z-index: 30; pointer-events: none; color: var(--accent); }
+  .ml { display: block; position: absolute; top: 0; left: 0; width: 100%; z-index: 30; pointer-events: none; color: var(--accent-ink); }
   .ml-svg { position: absolute; top: 0; left: 0; overflow: visible; }
   .ml-dot { position: absolute; width: 6px; height: 6px; margin: -3px 0 0 -2.5px; border-radius: 2px; background: var(--accent); box-shadow: 0 0 8px rgba(255, 90, 31, .7); }
 }
@@ -212,13 +235,13 @@
 .scope-fig { font: 400 12px/16.8px var(--mono); letter-spacing: 0; color: var(--l-muted); text-transform: uppercase; }
 .scope-art { display: grid; place-items: center; height: 264px; margin: 16px 0 32px; }
 .scope-art svg { width: auto; max-width: min(240px, 100%); height: auto; max-height: 220px; overflow: visible; }
-.scope-art path { stroke: #4a4a4a; stroke-width: 1; vector-effect: non-scaling-stroke; }
-.scope-art .side { fill: #070707; }
-.scope-art .top { fill: #0c0c0c; }
-.scope-art .hot { stroke: #6e6e6e; }
-.scope-art .mark { stroke: #5c5c5c; }
-.scope-art .ghost { stroke: #3a3a3a; stroke-dasharray: 3 3; fill: none; }
-.scope-art .check { stroke: #8a8a8a; stroke-width: 1.25; }
+.scope-art path { stroke: var(--art-line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.scope-art .side { fill: var(--art-side); }
+.scope-art .top { fill: var(--art-top); }
+.scope-art .hot { stroke: var(--art-hot); }
+.scope-art .mark { stroke: var(--art-mark); }
+.scope-art .ghost { stroke: var(--art-ghost); stroke-dasharray: 3 3; fill: none; }
+.scope-art .check { stroke: var(--art-check); stroke-width: 1.25; }
 .scope-art .gutter { stroke: var(--accent); stroke-width: 2; }
 .scope-title { font-size: 15px; line-height: 24px; font-weight: 500; letter-spacing: -0.01em; color: var(--bright); }
 .scope-desc { max-width: 300px; font-size: 15px; line-height: 24px; letter-spacing: -0.01em; color: var(--muted); }
@@ -241,7 +264,7 @@
 .fl-preview { flex: 1; min-width: 0; overflow: hidden; }
 html.js .fl-preview { position: sticky; top: calc(var(--nav-h) + 24px); }
 .fl-panel + .fl-panel { border-top: 1px solid var(--border); }
-.fl-scene { display: grid; place-items: center; align-content: center; min-height: 336px; padding: 40px 32px; background: #080808; }
+.fl-scene { display: grid; place-items: center; align-content: center; min-height: 336px; padding: 40px 32px; background: var(--scene); }
 .fl-panel:not([hidden]) .fl-scene > * { animation: c-in .35s var(--ease); }
 .fl-caption { padding: 20px 24px; border-top: 1px solid var(--border); }
 .fl-caption h3 { font-size: 16px; line-height: 1.5; font-weight: 500; color: var(--bright); }
@@ -314,7 +337,7 @@ html.js .fl-preview { position: sticky; top: calc(var(--nav-h) + 24px); }
 .hero-dither { position: absolute; top: calc(-1 * var(--nav-h)); left: 0; width: 100%; height: 400px; z-index: -1; pointer-events: none; }
 .hero-dither canvas { display: block; width: 100%; height: 100%; }
 @media (min-width: 1024px) {
-  .hero-dither { background: rgb(1, 1, 1); }
-  .hero-dither::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 240px; pointer-events: none; background: linear-gradient(to top, var(--void), rgba(4, 4, 4, 0)); }
+  .hero-dither { background: var(--hero-band); }
+  .hero-dither::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 240px; pointer-events: none; background: linear-gradient(to top, var(--void), transparent); }
 }
 @media (min-width: 1280px) { .hero-dither { height: 1000px; } }

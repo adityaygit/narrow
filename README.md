@@ -6,6 +6,10 @@ It is a static web app with no account and no AI features, live at https://narro
 
 The source is at https://github.com/adityaygit/narrow, connected to the Vercel project `narrow-app`. A push to `main` deploys to production, and other branches and pull requests get preview URLs. Bump `VERSION` in `sw.js` whenever a cached file changes; `tests/sw.test.js` fails if a page loads a file that `sw.js` doesn't cache.
 
+## TSA Software Development
+
+Narrow is the team's entry for TSA High School Software Development, 2026 to 2027. Everything the event asks for, the rubric, the presentation plan and the code the judges may ask about are in [docs/TSA-SUBMISSION.md](docs/TSA-SUBMISSION.md). The Resources and AI Reflection is [docs/resources-and-ai-reflection.pdf](docs/resources-and-ai-reflection.pdf), printed from the `.html` file beside it.
+
 ## Run it
 
 Open `index.html` first in a current browser such as Chrome, Edge, Firefox or Safari. This is the landing page, and its buttons open the app, which is `app.html`. You can also open `app.html` directly. There is no build step and nothing to install.
@@ -17,6 +21,8 @@ npm test
 ```
 
 ## What's included
+
+- **Light and dark mode**: a sun and moon button at the top of every page. The first visit follows the computer's own setting; after the button is pressed, the choice is remembered on this device. The theme is set before the page is drawn, so the wrong one never flashes.
 
 - **Landing page** (`index.html`):
   - It explains what Narrow is, the six-step method, the two cases, accessibility and what Narrow does and doesn't do.
@@ -103,6 +109,7 @@ landing.css         Landing-only styling
 app.html            App shell (top bar, main region, confirm dialog)
 css/app-shell.css   App shell and shared app components, built on base.css tokens
 css/*.css           One stylesheet per app screen (library, progress, intro, workspace, tests, fix, panes, summary, tour)
+js/theme.js         Light and dark mode: picks the theme before the page is drawn and runs the theme button
 js/landing.js       Landing page behaviour (comparison demo, case status, scroll effects)
 js/cases.js         Case content, exact evaluation of each program and per-attempt state logic
 js/progress.js      Dates, streaks, activity grid, storage and migration
@@ -114,11 +121,13 @@ js/app/views-python.js  Python practice screen (css/python.css); runs code in js
 js/app/boot.js      Starts the app once every file has loaded
 sw.js               Service worker: caches every app file for offline use (manifest.webmanifest)
 js/sync.js          Account sync (Supabase), not wired in; see supabase/migrations and commit 42e0932
-tests/*.test.js     Node tests for cases, dates, streaks, storage and the landing page logic
+tests/*.test.js     Node tests for cases, dates, streaks, storage, the offline file list, the theme and the landing page logic
 assets/             Supplied Narrow icon and wordmark (unchanged)
 assets/fonts/       Geist and Geist Mono variable fonts, with their licence
 assets/landing/     Landing page artwork (the hero annotation)
 docs/handoff/       The original product spec, design references and build prompt
+docs/TSA-SUBMISSION.md  The event's rules checked one by one, the presentation plan and the code to study
+docs/resources-and-ai-reflection.*  The Resources and AI Reflection form (HTML source and the printed PDF)
 ```
 
 ## Design sources
@@ -161,6 +170,7 @@ The visual direction follows the handoff brief: a dark developer workspace with 
     - Narrow's own orange, `#ff5a1f`, replaces BaseHub's.
   - **Annotation art**: generated with Google Gemini through the nanobanana tool. The model, prompt and cleanup are recorded in [AI-USE.md](AI-USE.md).
 - **App screens**: rebuilt on the landing page's design system (`base.css` tokens and `components.css` components), so the case browser, step cards, comparison rows, option lists and pricing-style card in the app are the same components the landing uses.
+- **Light mode**: the same tokens with light values in `base.css` and `landing.css`. Text colours were checked to reach 4.5:1 on every surface. The brand orange stays for fills, and a darker orange is used wherever orange is text or a focus ring, because the brand orange is only 3.1:1 on white. The logos are shown unchanged as small black tiles in light mode, since they have black backgrounds.
 - **Fonts**: Geist and Geist Mono variable fonts (`.woff2`) are bundled in `assets/fonts/`, so the app needs no network. They come from Vercel's official `geist` npm package (v1.9.2) under the SIL Open Font License 1.1, and the licence is included as `assets/fonts/OFL-Geist.txt`.
 - **Logos**: `assets/narrow-icon.png` and `assets/narrow-wordmark.png` are the approved marks, used unmodified. They have black backgrounds, so they're placed on pure-black surfaces (the top bar and the icon tile).
 - **Other assets**:
@@ -175,6 +185,14 @@ The visual direction follows the handoff brief: a dark developer workspace with 
 - Python practice needs an internet connection the first time (about 10 MB) and isn't available when the app is opened from a file on disk.
 - Some browsers (for example Safari) may block storage for pages opened from `file://`. If so, the app shows a banner and keeps progress only for the open tab. Serving the folder from any static web server avoids this.
 - No user study or learner testing has been done. Narrow makes no claims about learning outcomes.
+
+## Submission
+
+The school round asks for a zip file or access to this repository. To make a zip of exactly what is committed:
+
+```
+git archive --format=zip -o ../narrow-source.zip HEAD
+```
 
 ## AI use
 

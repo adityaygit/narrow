@@ -295,7 +295,7 @@ if (typeof document !== 'undefined') (function () {
   if (!ctx) return;
 
   var CELL = 12, DOT = 6, RADIUS = 64, LIFE = 400, PEAK = 0.5;
-  var cols = 0, rows = 0, heat = null, w = 0, h = 0, dpr = 1, last = null, raf = 0, prev = 0;
+  var cols = 0, rows = 0, heat = null, w = 0, h = 0, dpr = 1, last = null, raf = 0, prev = 0, dotColour = '#3a3a3a';
 
   function size() {
     dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -322,7 +322,7 @@ if (typeof document !== 'undefined') (function () {
     var decay = (t - prev) / LIFE; prev = t;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = '#3a3a3a';
+    ctx.fillStyle = dotColour; // read from the --dot custom property, so it follows light and dark mode
     var alive = false, off = (CELL - DOT) / 2;
     for (var i = 0; i < heat.length; i++) {
       var v = heat[i];
@@ -347,7 +347,11 @@ if (typeof document !== 'undefined') (function () {
       for (var s = 1; s <= steps; s++) stamp(last.x + dx * s / steps, last.y + dy * s / steps);
     } else stamp(x, y);
     last = { x: x, y: y };
-    if (!raf) { prev = performance.now(); raf = window.requestAnimationFrame(frame); }
+    if (!raf) {
+      // A new trail is starting: read the dot colour now, in case the theme changed since the last one.
+      dotColour = getComputedStyle(document.documentElement).getPropertyValue('--dot').trim() || '#3a3a3a';
+      prev = performance.now(); raf = window.requestAnimationFrame(frame);
+    }
   }
 
   size();

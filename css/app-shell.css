@@ -40,7 +40,7 @@ main { display: block; }
 .btn-primary { background: var(--accent); color: var(--on-accent); }
 .btn-primary:hover { background: var(--accent-hover); }
 .btn-secondary { background: var(--graphite); border-color: var(--border); color: var(--ash); }
-.btn-secondary:hover { background: #222; color: var(--bright); }
+.btn-secondary:hover { background: var(--btn-hover); color: var(--bright); }
 .btn-ghost { background: transparent; border-color: var(--border); color: var(--ash); }
 .btn-ghost:hover { border-color: var(--iron); color: var(--bright); }
 .btn-danger { background: transparent; border-color: var(--bad); color: var(--bad-text); }
@@ -87,7 +87,7 @@ main { display: block; }
 /* Signature: the gutter mark on the line under suspicion. */
 .code-line.is-suspect::before { top: 4px; bottom: 4px; }
 .code-line.is-inspectable { cursor: pointer; transition: background-color .15s var(--ease); }
-.code-line.is-inspectable:hover, .code-line.is-inspected, .code-line.is-edited { background: rgba(255, 255, 255, .04); }
+.code-line.is-inspectable:hover, .code-line.is-inspected, .code-line.is-edited { background: var(--hover-fill); }
 .code-line.is-inspectable:focus-visible { outline-offset: -2px; border-radius: 0; }
 .inspect-tag { margin-left: 16px; display: inline-flex; align-items: center; gap: 4px; font-family: var(--font); font-size: 12px; color: var(--faint); }
 .code-line.is-inspectable:hover .inspect-tag { color: var(--muted); }
@@ -101,7 +101,7 @@ main { display: block; }
 .results tbody tr:last-child th, .results tbody tr:last-child td { border-bottom: 0; }
 /* ---------- dialog: a .card (fill, 1px border, 12px radius), no shadow ---------- */
 .dialog { padding: 0; color: var(--bright); width: min(440px, calc(100vw - 48px)); }
-.dialog::backdrop { background: rgba(4, 4, 4, .7); }
+.dialog::backdrop { background: var(--backdrop); }
 .dialog[open] { animation: enter .2s var(--ease) both; }
 .dialog form { padding: 24px; display: grid; gap: 8px; }
 .dialog h2 { font-size: 18px; line-height: 1.3; }

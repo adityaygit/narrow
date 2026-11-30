@@ -1,4 +1,12 @@
-/* Explain, fix and verify panels. Registers on window.NarrowApp (see js/app/core.js). */
+/* Explain, fix and verify panels. Registers on window.NarrowApp (see js/app/core.js).
+
+   Steps 5 and 6 of the method:
+   Explain  a multiple-choice question about the cause. It stays locked until a test has broken the
+            requirement, so the learner explains a bug they have seen, not one they guessed.
+   Fix      the learner picks one version of the suspect line from a fixed list. They cannot type code,
+            so every result can be computed exactly (see js/cases.js).
+   Verify   the chosen fix is run against every test at once. Only a fix that passes all of them unlocks the
+            summary, so a fix that only works for one input is caught. */
 (function () {
   'use strict';
   var A = window.NarrowApp;
@@ -10,12 +18,15 @@
 
   // Bring the whole explain panel into view (its heading or feedback already has focus).
   function revealExplain() { var s = main.querySelector('.explain-panel'); if (s) s.scrollIntoView({ block: 'nearest' }); }
+  // True once every test has been run at least once.
   function allRun(c, run) { return C.testsRunCount(c, run) === c.tests.length; }
+  // "All 3 tests pass" or "1 of 3 tests pass".
   function summaryLine(results) {
     var n = results.filter(function (r) { return r.pass; }).length;
     return n === results.length ? 'All ' + n + ' tests pass' : n + ' of ' + results.length + ' tests pass';
   }
 
+  // The explain question with its answer choices, and feedback on the last answer picked.
   function explainPanel(c, run) {
     if (!C.discrepancyFound(run)) {
       explainReady[c.id] = false;
@@ -52,6 +63,8 @@
       '</div>';
   }
 
+  // One row of a fix's results: the test, what the requirement expects, what the fixed program returned
+  // (or the error it raised), and Pass or Fail in words as well as colour.
   function resultRow(c, r, i) {
     var t = C.getTest(c, r.testId);
     return '<li style="--d:' + i + '" data-state="' + (r.pass ? 'ok' : 'gap') + '">' +
@@ -62,6 +75,7 @@
     '</li>';
   }
 
+  // The fix choices for the suspect line, the Run all tests button, and the results of the chosen fix.
   function fixPanel(c, run) {
     var selected = run.fix.selected || c.originalVariant;
     var attempt = null;
@@ -98,6 +112,7 @@
       '</div>';
   }
 
+  // Every fix tried so far, in order, each marked as passing all tests or not.
   function attemptsList(c, run) {
     if (!run.fix.attempts.length) return '';
     return '<div class="fx-attempts"><h3 class="mini-h">Attempts</h3><ol>' + run.fix.attempts.map(function (a) {
@@ -115,6 +130,7 @@
     if (group) group.removeAttribute('aria-invalid');
   });
 
+  // Check answer: needs a choice first; then records it through NarrowCases.answerCause and shows feedback.
   A.actions['check-cause'] = function (c, run) {
     var picked = main.querySelector('input[name="cause"]:checked');
     if (!picked) {
@@ -140,6 +156,7 @@
   };
   // B8: show the evidence in place; the fix phase and its scroll position stay.
   A.actions['to-investigate'] = function () { A.showTab('evidence'); };
+  // Run all tests: tries the selected fix against every test through NarrowCases.verifyFix.
   A.actions['verify'] = function (c, run) {
     C.verifyFix(c, run, run.fix.selected || c.originalVariant);
     save();
@@ -148,6 +165,8 @@
     A.focusAfterRender = 'verify-result'; // the result group is named by its summary line
     render();
   };
+  // See summary: only after a verified fix. This is the moment a case counts as completed, and it is
+  // counted once per attempt, so pressing it again or reloading cannot add extra completions.
   A.actions['to-summary'] = function (c, run) {
     if (!run.verified) return;
     if (!run.completed) {

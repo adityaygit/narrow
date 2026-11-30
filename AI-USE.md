@@ -61,10 +61,20 @@ This record is for the Resources and AI Reflection form.
 - **Ran the checks.** It ran the Node logic tests and drove the running app in a browser at laptop and phone widths. It checked both cases end to end, every fix choice, the error output, resume after reload, restart, replay counting and the progress panel. It then fixed the problems it found.
 - **Wrote the documentation.** That means the README and this record.
 
+## 30 November 2026: light mode, code comments and submission documents
+
+**Tool**: Claude Code (Anthropic), model Claude Opus 5.5, in a second team member's session, after they cloned the repository.
+
+- **Checked the entry against the rules.** It read the official event guide (*HS - Software Development*), the TSA General Rules on GenAI use and the honor statement, and the school's intraschool requirements sheet, and listed each rule with how Narrow meets it.
+- **Added a light mode.** At the team member's request: `js/theme.js`, light values for every colour token in `base.css` and `landing.css`, a theme button on both pages, and `tests/theme.test.js`. Colours that had been written straight into rules were moved into tokens first. It checked contrast numerically and looked at both themes at laptop and phone widths.
+- **Commented the code.** The rubric scores code documentation twice, and comments were about 5% of the JavaScript. It added a header to every file explaining its job and comments on the main functions, without changing what the code does. The 23 tests pass before and after.
+- **Wrote the submission documents.** `docs/TSA-SUBMISSION.md` (rule checklist, rubric, presentation plan, code to study) and a draft of the Resources and AI Reflection (`docs/resources-and-ai-reflection.html` and `.pdf`), built from this record. The team still has to review the draft and make it their own.
+- **Made the source zip** for the school round.
+
 ## Not done by AI, and not claimed
 
 - No learner testing or user study took place.
-- Nothing was published, deployed or submitted. The team controls the final submission.
+- AI did not submit anything. The team controls the final submission.
 
 ## Still to do
 

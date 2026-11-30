@@ -1,4 +1,8 @@
-/* Workspace frame: step tracker, editor, inspect panel, side pane and layout. Registers on window.NarrowApp (see js/app/core.js). */
+/* Workspace frame: step tracker, editor, inspect panel, side pane and layout. Registers on window.NarrowApp (see js/app/core.js).
+
+   The workspace is laid out like a code editor so the learner practises in the kind of place they will debug
+   later: the brief and the code on the left, the console under them, and a side pane on the right with three
+   tabs (Tests or Fix, Evidence, Hints). Below 1024px wide the panes stack in one column instead. */
 (function () {
   'use strict';
   var A = window.NarrowApp;
@@ -29,8 +33,11 @@
     }).join('') + '</ol>';
   }
 
+  // The inspect panel shows once the line has been inspected, unless the learner hid it again.
   function inspectShown(c, run) { return run.inspected && !(ui.inspectHidden && ui.inspectHidden[c.id]); }
 
+  // The code pane. The suspect line is a button: pressing it (or the I key) opens the inspector for that
+  // line. In the fix step the code shows the learner's chosen fix, marked "Line N edited".
   function editor(c, run) {
     var variant = shownVariant(c, run);
     var edited = run.phase === 'fix' && variant !== c.originalVariant;
@@ -55,6 +62,8 @@
       '</div>' + (open ? inspectPanel(c, run, variant) : '');
   }
 
+  // The inspector: what the suspect line does for each test. It only shows values for tests already run
+  // (or, while fixing, for the fix already tried), so it never gives away a result before the prediction.
   function inspectPanel(c, run, variant) {
     var attempt = null;
     if (run.phase === 'fix') run.fix.attempts.forEach(function (a) { if (a.variant === variant) attempt = a; });
@@ -77,6 +86,7 @@
   }
 
   // ---------- side pane ----------
+  // The right-hand pane and its three tabs.
   function sidePane(c, run) {
     if (ui.tabCase !== c.id) { ui.tab = 'main'; ui.tabCase = c.id; }
     var tabs = [
@@ -101,6 +111,7 @@
       '</div>';
   }
 
+  // The whole workspace screen: the bar with the six steps, Tour and Restart, then the panes.
   function viewWorkspace(c, run) {
     return '' +
       '<div class="container workspace ide">' +

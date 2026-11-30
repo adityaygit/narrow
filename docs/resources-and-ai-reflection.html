@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Resources and AI Reflection: Narrow</title>
+<!-- Source of docs/resources-and-ai-reflection.pdf. Edit this file, then print it to PDF (4 pages at most). -->
+<style>
+  @page { size: letter; margin: 0.6in 0.65in; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #111; font: 10.4pt/1.42 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  h1 { margin: 0; font-size: 17pt; letter-spacing: -0.01em; }
+  .meta { margin: 4px 0 2px; color: #444; font-size: 9.6pt; }
+  .meta a { color: #444; }
+  .fill { margin: 6px 0 0; font-size: 9.6pt; color: #444; }
+  h2 { margin: 16px 0 6px; padding-top: 8px; border-top: 1.5px solid #111; font-size: 12pt; }
+  p { margin: 0 0 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0 8px; font-size: 9.6pt; }
+  th, td { padding: 4px 6px; border-bottom: 1px solid #ccc; text-align: left; vertical-align: top; }
+  th { border-bottom: 1.5px solid #111; font-weight: 600; }
+  td:first-child { width: 23%; font-weight: 600; }
+  ul { margin: 0 0 6px; padding-left: 16px; }
+  li { margin: 0 0 3px; }
+  b { font-weight: 600; }
+  .small { font-size: 9pt; color: #444; }
+  tr, li { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<h1>Resources and AI Reflection</h1>
+<p class="meta">TSA High School Software Development, 2026 to 2027 &middot; Entry: <b>Narrow</b>, a debugging trainer for Python beginners</p>
+<p class="meta">Live app: <a href="https://narrow-app-two.vercel.app">narrow-app-two.vercel.app</a> &middot; Code: <a href="https://github.com/adityaygit/narrow">github.com/adityaygit/narrow</a></p>
+<p class="fill">Team / participant ID: ______________________</p>
+
+<h2>1. Resources we used</h2>
+<table>
+  <tr><th>Resource</th><th>What we used it for</th></tr>
+  <tr><td>HTML, CSS and JavaScript</td><td>Every page, style and interaction. No framework, build step or template engine, so the app runs from the folder with nothing to install.</td></tr>
+  <tr><td>Node.js test runner (node:test)</td><td>23 automated tests: every expected and actual output of both cases, every fix choice and the IndexError, dates and streaks across daylight saving and year end, storage failures, the offline file list and the theme choice.</td></tr>
+  <tr><td>Pyodide (MPL 2.0), served by jsDelivr</td><td>Real Python in the browser, used only by the optional "Practice in real Python" screen. The two cases never use it.</td></tr>
+  <tr><td>Geist and Geist Mono fonts (SIL Open Font License 1.1, Vercel)</td><td>All text and code. The font files are bundled with their licence, so no font is downloaded while the app runs.</td></tr>
+  <tr><td>Refero style pages: Replit, Linear, Raycast, Duolingo, BaseHub</td><td>Studied for type scale, spacing, surfaces and feedback design. Listed in our design brief and the README.</td></tr>
+  <tr><td>basehub.com and linear.app (live sites)</td><td>The landing page copies BaseHub's layout, type sizes and components and two of Linear's section layouts, measured at 1440 pixels wide. No logos, words, illustrations or screenshots were taken.</td></tr>
+  <tr><td>WCAG 2.1 (W3C)</td><td>The accessibility rules we checked against: contrast of at least 4.5:1, a switch for single-key shortcuts (2.1.4), visible focus, and pass and fail never shown by colour alone.</td></tr>
+  <tr><td>GitHub and Vercel</td><td>Version control, and hosting for the live copy. A push to the main branch updates it.</td></tr>
+</table>
+
+<h2>2. Was generative AI used?</h2>
+<p>Yes, to build the app. There is no AI inside the app itself: every result a learner sees is computed exactly by our own code.</p>
+<table>
+  <tr><th>Tool</th><th>What it did</th><th>What the team did</th></tr>
+  <tr><td>Anthropic Claude (Claude Code)</td>
+      <td>Wrote the HTML, CSS and JavaScript and the tests from our specification. Split large jobs across parallel helper agents, then reviewed screens for accessibility, correctness and wording. Later added the light mode, the code comments and these submission documents.</td>
+      <td>Wrote the product specification, design brief and build prompt (docs/handoff). Chose the two cases and their exact correct outputs. Made the design calls: copy BaseHub and Linear closely, remove the welcome screen, make case 2 truly independent, add a first-visit tour after finding the workspace confusing, add a light mode.</td></tr>
+  <tr><td>Google Gemini image model</td>
+      <td>Drew the hand-written orange note on the landing page ("the line that decides").</td>
+      <td>Wrote the prompt, asked for one fix (a black background) and kept a hand-made SVG version as a fallback. The full prompt is in AI-USE.md.</td></tr>
+</table>
+<p class="small">The full, dated record of every AI step is in AI-USE.md in the repository.</p>
+
+<h2>3. How effective was it?</h2>
+<ul>
+  <li><b>Worked well: speed and thoroughness.</b> Repetitive markup, the tests and the date arithmetic came quickly, and the AI's own review pass checked every screen at laptop, tablet and phone widths. That left our time for the learning design: which bug, which three inputs, and what feedback a beginner needs.</li>
+  <li><b>Worked poorly: taste and first tries.</b> The first landing page felt flat, the next one was crowded with effects, and the AI removed most of them when asked. The first generated note had a white background. Copying two real websites closely made the page look polished, but it is the least original part of the entry.</li>
+  <li><b>Needed checking: correctness.</b> AI reviewers found real blockers in AI-written code: case 2's prediction box was invisible, and the tour left an empty card on screen and covered the console on phones. We only trust the case results because they are fixed in the specification and checked by tests, not because AI wrote them.</li>
+</ul>
+
+<h2>4. How it shaped our decisions</h2>
+<ul>
+  <li><b>No AI in the product.</b> A beginner learning to debug has to trust every result on screen. So each case is reproduced exactly in code and tested, instead of asking a model to judge answers.</li>
+  <li><b>Fixed choices instead of free typing</b> in the cases, so every fix, including the wrong ones and the crash, gives an exact, honest result. Free Python lives on a separate practice screen that never changes progress.</li>
+  <li><b>Predict before you run.</b> The method makes the learner commit to an answer first, which is the habit AI tools make easy to skip: check, don't just accept.</li>
+</ul>
+
+<h2>5. Ethics</h2>
+<ul>
+  <li><b>Honesty and credit.</b> AI use is disclosed here, in AI-USE.md, and in a link in the landing page footer. The designs we copied are named in the README with what was and was not taken. The fonts and Pyodide are used under their licences, which are included or linked.</li>
+  <li><b>Privacy.</b> No account, no server and no tracking. Progress stays in the learner's own browser. The only network request is the one-time Python download for the optional practice screen.</li>
+  <li><b>Accessibility.</b> Keyboard use throughout, screen-reader announcements, reduced-motion support, and both a dark and a light theme that meet contrast rules.</li>
+  <li><b>No false claims.</b> No user study has been done, and the app makes no claims about learning results.</li>
+  <li><b>Our responsibility.</b> AI wrote most of the code, and the judges will ask us to explain it. So the code is commented file by file, and each of us is studying a part of it (our checklist assigns the parts). We are responsible for everything we submit.</li>
+</ul>
+
+</body>
+</html>

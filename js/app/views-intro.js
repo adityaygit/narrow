@@ -73,6 +73,8 @@
       '</div>' +
     '</section>';
 
+  // The case intro: the requirement and the bug report, the workspace map for the guided case, and the two
+  // ways in: Start case (the six-step method) or Practice in real Python (js/app/views-python.js).
   function viewIntro(c) {
     return '' +
       '<div class="container intro">' +
@@ -90,6 +92,7 @@
       '</div>';
   }
 
+  // Start case: moves the run from its intro to the workspace.
   A.actions['begin'] = function (c, run) {
     run.phase = 'investigate'; save(); A.lastRoute = null; render();
     A.announce('Case started. Step 2 of 6: predict.');

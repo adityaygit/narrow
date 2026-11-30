@@ -1,20 +1,35 @@
 /* Narrow progress: local calendar dates, streaks and device-only storage.
    Dates are handled as local calendar keys (YYYY-MM-DD). Day arithmetic goes through
    new Date(y, m, d + n), never "+ 24 hours", so daylight saving and month/year
-   boundaries are handled by the calendar itself. */
+   boundaries are handled by the calendar itself.
+
+   What is saved: one object (the "state") under one localStorage key. It holds
+     history   one entry per completed case: which case, on which local date, at what time
+     runs      the case currently in progress for each case id (see createRun in js/cases.js)
+     welcomed  kept from older versions of the app
+   The Progress panel (streak, active days, the 12-week grid) is worked out from `history` every time it
+   is shown, rather than stored, so the numbers can never disagree with the history they come from. */
 (function (root) {
   'use strict';
 
   var STORAGE_KEY = 'narrow:progress';
+  // Goes up if the shape of the saved state ever changes; migrate() below reads older shapes.
   var VERSION = 1;
+
+  // ---------- Calendar dates as text keys ----------
+  // A date is stored as "2026-11-30" in the learner's own time zone. Two keys compare correctly as text
+  // ("2026-11-29" < "2026-11-30"), and a key never shifts by a day when the clocks change.
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function dateKey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  // Splits a key into year, month (0 to 11, as JavaScript counts) and day, or null if it is not a key.
   function parts(key) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(key);
     if (!m) return null;
     return { y: +m[1], m: +m[2] - 1, d: +m[3] };
   }
+  // True only for a real date: "2026-02-30" has the right shape but is rejected, because the Date it
+  // makes rolls over to March and no longer matches the key.
   function isValidKey(key) {
     var p = typeof key === 'string' && parts(key);
     if (!p) return false;
@@ -26,10 +41,13 @@
   // Integer day number of a calendar date, independent of time zone and DST.
   function dayNumber(key) { var p = parts(key); return Math.round(Date.UTC(p.y, p.m, p.d) / 86400000); }
 
+  // The state for someone who has never used the app.
   function freshState() {
     return { version: VERSION, welcomed: false, history: [], runs: {} };
   }
 
+  // Keeps only history entries with a case id and a real date, and copies just the known fields, so a
+  // damaged or edited save cannot put anything unexpected into the app.
   function cleanHistory(list) {
     if (!Array.isArray(list)) return [];
     return list.filter(function (h) {
@@ -59,6 +77,12 @@
     return s;
   }
 
+  /* The numbers on the Progress panel, worked out from the history:
+       completions      every finished case, replays included
+       uniqueCompleted  how many different cases have been finished
+       activeDays       days with at least one completion
+       byDay            completions per date, for the activity grid
+       streak           see streak() below */
   function stats(history, todayKey) {
     var days = {};
     var cases = {};
@@ -102,6 +126,9 @@
   }
 
   // Storage wrapper. Falls back to memory when localStorage is missing or throws.
+  // Storage can be turned off by the browser (for example Safari opening the page from a file), or be full.
+  // The app still works then: progress is kept in memory for this tab only, and the app shows a banner that
+  // says so. `storage` is passed in so the tests can hand it a fake one that fails on purpose.
   function createStore(storage) {
     var available = false;
     try {
@@ -155,10 +182,12 @@
     return s;
   }
 
+  // Adds one completed case to the history. Called once, when a run reaches the summary screen.
   function recordCompletion(state, caseId, now) {
     state.history.push({ caseId: caseId, date: dateKey(now), at: now.toISOString() });
   }
 
+  // What the rest of the app can use. In the browser it is window.NarrowProgress.
   var api = {
     STORAGE_KEY: STORAGE_KEY,
     VERSION: VERSION,

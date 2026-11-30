@@ -20,12 +20,14 @@
     return C.CASES.filter(function (c) { return caseStatus(c).kind !== 'done'; })[0] || C.CASES[0];
   }
 
+  // The case's buggy code as a read-only preview, with line numbers and Python colouring.
   function codeBlock(c) {
     return '<div role="group" aria-label="' + esc(c.title) + ', Python code"><pre class="cb-code code">' + c.code(c.originalVariant).map(function (text, i) {
       return '<span class="code-line"><span class="ln">' + (i + 1) + '</span><code>' + highlight(text) + '</code></span>';
     }).join('') + '</pre></div>';
   }
 
+  // One case's tab panel: its code, skill, tests with their expected results, status and entry button.
   function panel(c, on) {
     var st = caseStatus(c);
     var restart = st.kind === 'progress'
@@ -51,6 +53,7 @@
       '</div>';
   }
 
+  // The Cases screen: a tab per case, then the Progress panel (js/app/views-progress.js).
   function viewLibrary() {
     // A fresh visit to Cases recomputes the default tab; re-renders on this screen keep the pick.
     if (A.lastRoute !== 'library:') A.ui.libraryTab = null;
@@ -78,6 +81,7 @@
       '</div>';
   }
 
+  // Shows another case's tab and keeps keyboard focus on it.
   function pickTab(id) {
     A.ui.libraryTab = id;
     A.focusAfterRender = 'lib-tab-' + id;

@@ -4,11 +4,15 @@
   var A = window.NarrowApp;
   var esc = A.esc, fmtDate = A.fmtDate, plural = A.plural, announce = A.announce, save = A.save, confirmAction = A.confirmAction, render = A.render, store = A.store, C = A.C, P = A.P;
 
+  // The "Clear all progress" button, shown only when there is something to clear.
   function clearButton() {
     return A.state.history.length || Object.keys(A.state.runs).length
       ? '<button class="btn btn-ghost" data-action="clear-all" data-key="clear-all">Clear all progress</button>' : '';
   }
 
+  /* The Progress panel: cases completed, active days, the current streak, and a 12-week grid of real dates
+     with one square per day (darker for more completions). Every number comes from NarrowProgress.stats(),
+     worked out from the saved history each time, and every square has a text label for screen readers. */
   function viewProgress(stats, t) {
     if (!stats.completions) {
       return '<div class="card progress-panel is-empty"><p class="progress-empty">Your progress shows up here after you finish a case.</p>' + clearButton() + '</div>';
@@ -58,6 +62,7 @@
       '</div>';
   }
 
+  // Clears everything this app saved in the browser, after asking first.
   A.actions['clear-all'] = function () {
     confirmAction('Clear all progress?', 'This removes your completion history, activity and any case in progress from this browser. It can\'t be undone.', 'Clear all progress')
       .then(function (ok) {

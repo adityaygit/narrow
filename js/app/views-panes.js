@@ -1,9 +1,14 @@
-/* Hints, evidence log and console. Registers on window.NarrowApp (see js/app/core.js). */
+/* Hints, evidence log and console. Registers on window.NarrowApp (see js/app/core.js).
+
+   Hints     three per case, shown one at a time and only when asked for.
+   Evidence  a table of every test run, in order, re-runs included: the learner's record of what they found.
+   Console   every run printed the way Python would print it: the >>> call, the result, or a traceback. */
 (function () {
   'use strict';
   var A = window.NarrowApp;
   var esc = A.esc, save = A.save, highlight = A.highlight, render = A.render, kbd = A.kbd, ICON = A.ICON, ui = A.ui, C = A.C;
 
+  // The hints asked for so far, and a button for the next one while any are left.
   function hintsPanel(c, run) {
     var n = c.hints.length;
     var shown = c.hints.slice(0, run.hints);
@@ -25,6 +30,7 @@
   function cell(label, html) { return '<td class="mono" data-label="' + label + '"><span>' + html + '</span></td>'; }
   function tag(kind, text) { return '<span class="tag ev-tag tag-' + kind + '">' + text + '</span>'; }
 
+  // Every test run as a table row: the test, what the requirement expects, the prediction and the result.
   function evidencePanel(c, run) {
     var cols = ['#', 'Test', 'Requirement', 'You predicted', 'Program'];
     var body;
@@ -47,6 +53,9 @@
   // ---------- console: each run printed like a Python session ----------
   function cl(cls, html, d) { return '<div class="cl ' + cls + '" style="--d:' + d + '">' + html + '</div>'; }
 
+  // The console lines for one call: `>>> is_passing(70)` and its result. If the program raises an error, it
+  // prints a traceback in Python's own layout (file, line, code, error). With `mark`, each result is labelled
+  // pass or fail, which the console uses for fix attempts.
   function callLines(c, t, variant, mark) {
     var r = c.evaluate(variant, t);
     var out = [['cl-in', '<span class="cl-p">&gt;&gt;&gt;</span>' + highlight(t.label)]];
@@ -62,12 +71,15 @@
     return out;
   }
 
+  // Test runs and fix attempts merged into one list in the order they happened, by their time stamps.
   function consoleItems(run) {
     var items = run.evidence.map(function (e) { return { at: e.at || '', run: e }; })
       .concat(run.fix.attempts.map(function (a, i) { return { at: a.at || '￿', fix: a, n: i + 1 }; }));
     return items.sort(function (x, y) { return x.at < y.at ? -1 : x.at > y.at ? 1 : 0; });
   }
 
+  // One block of console output: a test run with a comment comparing requirement and prediction, or a fix
+  // attempt that runs all three tests and ends with how many passed.
   function consoleEntry(c, item, isNew) {
     var lines;
     if (item.run) {
@@ -85,6 +97,7 @@
     return '<div class="cl-entry' + (isNew ? ' is-new' : '') + '">' + lines.map(function (l, i) { return cl(l[0], l[1], i); }).join('') + '</div>';
   }
 
+  // The console. Entries added since the last render are marked new, so only they animate in.
   function consolePane(c, run) {
     var items = consoleItems(run);
     var seen = ui.seen[c.id] == null ? items.length : Math.min(ui.seen[c.id], items.length);
@@ -100,6 +113,7 @@
       '</div>';
   }
 
+  // Show hint: reveals the next hint and moves focus to it, so a screen reader reads it out.
   A.actions['hint'] = function (c, run) {
     if (run.hints < c.hints.length) run.hints++;
     save();

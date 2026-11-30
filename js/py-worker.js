@@ -6,6 +6,10 @@
 import { loadPyodide } from 'https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.mjs';
 var PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v314.0.8/full/';
 
+// A small Python program, run once when Python has loaded. _narrow_run() takes the learner's code, the name of
+// the function the case asks for, and the test inputs. It runs the code in its own namespace, finds the function,
+// calls it once per input, and returns every result (or the error) as JSON text for the page to read.
+// Errors are caught one test at a time, so one crashing input does not hide the results of the others.
 var HARNESS = [
   'import json, traceback',
   'def _narrow_run(src, fn_name, cases_json):',
@@ -26,6 +30,7 @@ var HARNESS = [
   '    return json.dumps({"results": out})'
 ].join('\n');
 
+// Download and start Python once; every run waits on this same promise.
 var ready = loadPyodide({ indexURL: PYODIDE }).then(function (py) {
   py.runPython(HARNESS);
   return py;
@@ -35,6 +40,7 @@ ready.then(function () { postMessage({ type: 'ready' }); }, function (e) {
   postMessage({ type: 'load-error', message: String(e && e.message || e) });
 });
 
+// One message in (a run), one message out (its results). print() output is collected, up to 200 pieces.
 self.onmessage = function (e) {
   var job = e.data;
   ready.then(function (py) {

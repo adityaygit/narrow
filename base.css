@@ -36,6 +36,48 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --nav-h: 48px;
   --gutter-x: max(24px, calc((100vw - 1084px) / 2 - 103px)); /* the orange margin line: x=75 at 1440 */
+  /* colours that used to be written straight into the rules, gathered here so the light theme can change them */
+  --accent-ink: #ff5a1f;  /* the accent when it is text or a focus ring, not a fill */
+  --hover-fill: rgba(255, 255, 255, .04); /* the inspected or hovered code line */
+  --btn-hover: #222;      /* grey buttons under the pointer */
+  --backdrop: rgba(4, 4, 4, .7); /* behind the confirm dialog */
+  color-scheme: dark;
+}
+
+/* ---------- light mode ----------
+   js/theme.js sets <html data-theme="light"> from the reader's choice or the computer's setting.
+   Every colour on both pages comes from the custom properties above, so swapping their values here
+   is the whole light mode. Text colours were chosen to reach at least 4.5:1 contrast on every
+   surface they sit on; the brand orange stays for fills (buttons, the product frame), and a darker
+   orange (--accent-ink) is used wherever orange is text or a focus ring, because the brand orange
+   is only 3.1:1 on white. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --void: #f6f6f4;        /* page canvas, editor and console */
+  --black: #ffffff;
+  --base: #ffffff;        /* cards */
+  --obsidian: #f0f0ed;
+  --graphite: #e9e9e5;    /* grey buttons */
+  --border: #dcdcd7;
+  --iron: #c4c4be;
+  --bright: #0b0b0b;      /* headings: 18:1 on the page */
+  --ash: #2a2a2a;
+  --muted: #575757;       /* 6.7:1 on the page */
+  --faint: #636363;       /* 4.9:1 on the darkest grey surface */
+  --accent-hover: #ff6a33;
+  --accent-ink: #c2410c;  /* 4.8:1 on the page */
+  --l-text: #0b0b0b;
+  --l-muted: #575c66;
+  --l-faint: #656a74;
+  --good: #18794e;
+  --bad: #d6343c;
+  --bad-text: #c4262e;
+  --kw: #a3461b;          /* syntax colours, each at least 4.7:1 on the code background */
+  --bi: #7d6210;
+  --str: #3d7134;
+  --hover-fill: rgba(0, 0, 0, .045);
+  --btn-hover: #dcdcd6;
+  --backdrop: rgba(20, 20, 20, .45);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -52,7 +94,7 @@ a { color: inherit; text-decoration: none; }
 h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset, pre { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 button { font: inherit; letter-spacing: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
 #main:focus { outline: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .skip-link { position: absolute; left: 16px; top: -48px; z-index: 100; padding: 8px 12px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 500; }
@@ -91,7 +133,7 @@ button { font: inherit; letter-spacing: inherit; color: inherit; }
 .btn-accent { background: var(--accent); color: var(--on-accent); }
 .btn-accent:hover { background: var(--accent-hover); }
 .btn-dark { background: var(--graphite); border-color: var(--border); color: var(--ash); }
-.btn-dark:hover { background: #222; color: var(--bright); }
+.btn-dark:hover { background: var(--btn-hover); color: var(--bright); }
 .btn-outline { background: transparent; border-color: var(--accent); color: var(--ash); }
 .btn-outline:hover { color: var(--bright); }
 .btn:disabled { background: var(--graphite); border-color: var(--border); color: var(--faint); cursor: not-allowed; }
@@ -107,7 +149,7 @@ button { font: inherit; letter-spacing: inherit; color: inherit; }
 .code-line .ln { display: inline-block; width: 40px; padding-right: 14px; text-align: right; color: var(--faint); user-select: none; }
 .code-line.is-suspect { background: rgba(255, 90, 31, .07); }
 .code-line.is-suspect::before { content: ""; position: absolute; left: 0; top: 3px; bottom: 3px; width: 3px; border-radius: 0 2px 2px 0; background: var(--accent); }
-.code-line.is-suspect .ln { color: var(--accent); }
+.code-line.is-suspect .ln { color: var(--accent-ink); }
 .tk-kw { color: var(--kw); } .tk-bi { color: var(--bi); } .tk-str { color: var(--str); } .tk-cm { color: var(--faint); }
 
 /* reveal: hidden only once JS runs */
@@ -137,7 +179,24 @@ html.js [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(12px); }
 .nav-links { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; }
 .nav-links a { padding: 4px 10px; font-size: 13px; line-height: 20px; font-weight: 500; color: var(--muted); transition: color .15s var(--ease); }
 .nav-links a:hover { color: var(--bright); }
-.nav-actions { display: flex; gap: 8px; }
+.nav-actions { display: flex; align-items: center; gap: 8px; }
+
+/* The theme button: a round grey button with a moon in dark mode and a sun in light mode (js/theme.js). */
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 26px; height: 26px; padding: 0; border: 1px solid var(--border); border-radius: 50%;
+  background: var(--graphite); color: var(--ash); cursor: pointer;
+  transition: background-color .15s var(--ease), color .15s var(--ease);
+}
+.theme-toggle:hover { background: var(--btn-hover); color: var(--bright); }
+.theme-toggle svg { width: 14px; height: 14px; }
+.theme-toggle .i-sun, :root[data-theme="light"] .theme-toggle .i-moon { display: none; }
+:root[data-theme="light"] .theme-toggle .i-sun { display: block; }
+
+/* The logos are the approved files, unchanged, and they have black backgrounds. In dark mode the black
+   melts into the page (mix-blend-mode: lighten). In light mode they are shown as they are, as a small
+   black tile with rounded corners, instead of being recoloured. */
+:root[data-theme="light"] .nav-brand img { mix-blend-mode: normal; border-radius: 8px; }
 /* the wordmark PNG carries ~20% black padding on each side, so the image is larger than the letters */
 .nav-brand img { height: 40px; margin-block: -8px; margin-left: -14px; }
 @media (max-width: 720px) {

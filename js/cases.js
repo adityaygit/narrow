@@ -1,10 +1,25 @@
 /* Narrow case data and deterministic evaluation.
    Each case reproduces one small Python function exactly, written in JS.
    Nothing here runs Python. Works in the browser (window.NarrowCases)
-   and in Node (module.exports) so the logic can be tested. */
+   and in Node (module.exports) so the logic can be tested.
+
+   Why reproduce Python in JavaScript instead of running it?
+   A beginner has to be able to trust every result on screen. Each case has a fixed function and a fixed
+   set of inputs, so this file can compute the exact value Python would return, including the error it
+   would raise, with no Python install, no internet and no waiting. tests/logic.test.js checks every one.
+
+   The file has three parts:
+   1. The two cases. Each is one plain object holding its wording (requirement, bug report, hints, the
+      multiple-choice "explain" question, the summary) and an evaluate() function that runs the program.
+   2. A "run": one attempt at a case. It records the learner's predictions, every test they ran (the
+      evidence), their answer to the explain question and every fix they tried.
+   3. The actions that change a run: runTest, answerCause and verifyFix. The screens in js/app/ call these
+      and never change a run's fields themselves. */
 (function (root) {
   'use strict';
 
+  /* Writes a JavaScript value the way Python prints it: true becomes True, [4, 7] becomes [4, 7].
+     Every result the learner sees goes through this, so the console looks like a real Python session. */
   function py(value) {
     if (value === true) return 'True';
     if (value === false) return 'False';
@@ -13,6 +28,8 @@
   }
 
   // ---------- Case 1: The missing passing score ----------
+  // The program is `return score > 70`. The bug is the operator, so the four fix choices are four
+  // operators. OPS maps each one to the JavaScript comparison that behaves exactly like it.
   var OPS = {
     '>': function (a, b) { return a > b; },
     '>=': function (a, b) { return a >= b; },
@@ -20,6 +37,19 @@
     '<=': function (a, b) { return a <= b; }
   };
 
+  /* A case is data plus one function. Every case object has the same fields:
+       id, number, title          how the case is named in links and on screen
+       kind                       'guided' shows a "Next step" line at each point; 'independent' does not
+       requirement, report        what the function should do, and the bug report that starts the case
+       functionName, file         shown in the code pane
+       predictionType             'bool' (the learner picks True or False) or 'number' (they type one)
+       originalVariant            the buggy version of the line; the other variants are the fix choices
+       fixLine, inspectLine       which line the fix replaces and which line the inspector explains
+       code(variant)              the program's lines, with the chosen version of the suspect line
+       tests                      the three inputs, each with the value the requirement expects
+       evaluate(variant, test)    runs the program on one input and returns what Python would show
+       variants, hints, cause,
+       summary                    the fix choices, the three hints, the explain question and the wrap-up */
   var passing = {
     id: 'missing-passing-score',
     number: 1,
@@ -43,6 +73,8 @@
       { id: 'p70', label: 'is_passing(70)', inputLabel: '70', args: 70, expected: 'True', why: 'exactly at the cutoff' },
       { id: 'p71', label: 'is_passing(71)', inputLabel: '71', args: 71, expected: 'True', why: 'just above the cutoff' }
     ],
+    // Runs `return score <variant> 70` for one test. `inspect` is the line the inspector shows,
+    // for example "70 > 70  →  False".
     evaluate: function (variant, test) {
       var value = OPS[variant](test.args, 70);
       return {
@@ -83,6 +115,9 @@
   };
 
   // ---------- Case 2: The skipped score ----------
+  // The program loops over `range(len(scores) - 1)`. The bug is the loop's stopping point, so the fix
+  // choices are three stopping points: one short (the bug), exact, and one too far (which crashes).
+  // `offset` is how far each one stops from len(scores).
   var RANGE = {
     'len-1': { code: 'range(len(scores) - 1)', offset: -1 },
     'len': { code: 'range(len(scores))', offset: 0 },
@@ -118,6 +153,9 @@
       { id: 's1', label: 'total_scores([5])', inputLabel: '[5]', args: [5], expected: '5', why: 'a single item' },
       { id: 's2', label: 'total_scores([2, 8])', inputLabel: '[2, 8]', args: [2, 8], expected: '10', why: 'two items' }
     ],
+    // Steps through the loop exactly as Python would, one index at a time, and remembers which indices
+    // it visited so the inspector can show them. If the loop reaches an index past the end of the list,
+    // it stops with the same IndexError Python raises, including the line it would point to.
     evaluate: function (variant, test) {
       var scores = test.args;
       var stop = scores.length + RANGE[variant].offset;
@@ -178,7 +216,12 @@
     }
   };
 
+  // The cases in the order the app lists them. Adding a case means adding an object with the fields above.
   var CASES = [passing, skipped];
+
+  // ---------- Look-ups by id ----------
+  // Runs, saved progress and the address bar refer to cases, tests and fix choices by id. These turn an id
+  // back into the object, or return null when the id is unknown (for example, from an old or damaged save).
 
   function getCase(id) {
     for (var i = 0; i < CASES.length; i++) if (CASES[i].id === id) return CASES[i];
@@ -194,6 +237,10 @@
   }
 
   // ---------- Run state (one attempt at a case) ----------
+  /* A fresh attempt at a case. `phase` moves forward as the learner works: intro, then investigate
+     (predict, run, inspect, explain), then fix, then summary. A run is plain data, so js/progress.js can
+     save it to the browser's storage after every action and load it back after a reload.
+     `now` can be passed in so the tests get a fixed date. */
   function createRun(caseId, now) {
     return {
       caseId: caseId,
@@ -211,6 +258,8 @@
   }
 
   // Returns a canonical prediction string, or null when the input is not usable.
+  // "True"/"False" for case 1. For case 2 a whole number, written without leading zeros or spaces, so that
+  // a typed " 014" counts as the same prediction as "14" when it is compared with the program's result.
   function normalizePrediction(c, raw) {
     if (raw === null || raw === undefined) return null;
     var s = String(raw).trim();
@@ -222,6 +271,13 @@
     return null;
   }
 
+  /* Runs one test, as the learner presses "Run test".
+     The learner must predict first; a test with no usable prediction throws instead of running, because
+     predicting before seeing the result is the point of the method. The program always runs in its buggy
+     form here (originalVariant): fixes are only tried in verifyFix.
+     The result is added to the evidence log and returned. It keeps three things apart: what the
+     requirement expects, what the learner predicted and what the program actually returned. Running the
+     same test again adds a new entry rather than replacing the old one. */
   function runTest(c, run, testId, rawPrediction, now) {
     var test = getTest(c, testId);
     if (!test) throw new Error('Unknown test ' + testId);
@@ -257,17 +313,23 @@
       : 'Your prediction was off, and the program gets this input wrong too.'];
   }
 
+  // The most recent run of one test, or null if it has not been run.
   function latestEvidence(run, testId) {
     for (var i = run.evidence.length - 1; i >= 0; i--) if (run.evidence[i].testId === testId) return run.evidence[i];
     return null;
   }
+  // True once any test has broken the requirement. The explain step stays locked until then, so the
+  // learner can only explain a bug they have actually seen.
   function discrepancyFound(run) {
     return run.evidence.some(function (e) { return !e.meetsRequirement; });
   }
+  // How many of the case's tests have been run at least once.
   function testsRunCount(c, run) {
     return c.tests.filter(function (t) { return latestEvidence(run, t.id); }).length;
   }
 
+  /* Records an answer to "Why does this happen?". Every attempt is kept, and a wrong answer is allowed:
+     its feedback points back at the evidence, and the learner can try again. */
   function answerCause(c, run, optionId) {
     var opt = null;
     c.cause.options.forEach(function (o) { if (o.id === optionId) opt = o; });
@@ -278,6 +340,10 @@
     return { correct: opt.correct, feedback: opt.feedback };
   }
 
+  /* Tries one fix choice against every test, as the learner presses "Run all tests".
+     Each test passes only if the fixed program runs without an error and returns what the requirement
+     expects. The fix counts (run.verified) only when all of them pass, so a fix that happens to work on
+     one input but not another is caught. Every attempt is kept for the summary screen. */
   function verifyFix(c, run, variantId, now) {
     if (!getVariant(c, variantId)) throw new Error('Unknown fix ' + variantId);
     var results = c.tests.map(function (t) {
@@ -291,6 +357,7 @@
     return { variant: variantId, allPass: allPass, results: results };
   }
 
+  // What the rest of the app can use. In the browser it is window.NarrowCases; in Node, require('./cases.js').
   var api = {
     CASES: CASES,
     py: py,

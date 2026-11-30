@@ -1,12 +1,24 @@
 /* Narrow app core: state, shared helpers, routing, render, shared actions and keyboard handling.
    Each screen lives in js/app/views-*.js: it adds its view functions to NarrowApp.v and its click actions to NarrowApp.actions.
-   js/app/boot.js starts the app once every file has loaded. */
+   js/app/boot.js starts the app once every file has loaded.
+
+   How the app works, in one paragraph:
+   The whole app is one page (app.html). Which screen shows is decided by the part of the address after the #
+   (#/library, #/case/<id>, #/python/<id>). After every action the app saves the state, then calls render(),
+   which builds the current screen as an HTML string and puts it in <main>. Building the whole screen again is
+   simple and fast at this size, and it means a screen can never show stale data. render() then puts the
+   keyboard focus back where the learner was, and keeps each pane's scroll position, so the rebuild is not felt.
+   Buttons say what they do with a data-action attribute; one click listener on <main> finds the matching
+   function in A.actions. All case logic stays in js/cases.js, so this file only shows and saves. */
 (function () {
   'use strict';
 
   var C = window.NarrowCases;
   var P = window.NarrowProgress;
+  // The one shared object every app file adds to. A.v holds the screen views, A.actions the click actions.
   var A = window.NarrowApp = { C: C, P: P, v: {}, state: null, lastRoute: null, focusAfterRender: null };
+
+  // Reading window.localStorage itself can throw when storage is blocked, so even that is guarded.
 
   function safeLocalStorage() { try { return window.localStorage; } catch (e) { return null; } }
   var store = P.createStore(safeLocalStorage());
@@ -14,6 +26,8 @@
   var main = document.getElementById('main');
   var live = document.getElementById('live');
   // ---------- helpers ----------
+  // Makes text safe to put inside HTML. Every piece of text that goes into a screen passes through this,
+  // including the learner's own typed predictions, so nothing they type can become part of the page's code.
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -24,11 +38,15 @@
     return P.keyToDate(key).toLocaleDateString(undefined, opts || { weekday: 'long', month: 'long', day: 'numeric' });
   }
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : (many || one + 's')); }
+  // Says a message to screen-reader users through the hidden live region in app.html (test results, hints,
+  // fix results). It is cleared first, and set a moment later, so the same message twice is still read out.
   function announce(msg) { live.textContent = ''; setTimeout(function () { live.textContent = msg; }, 30); }
+  // Saves after every action, so a reload or a closed tab never loses work.
   function save() { store.save(A.state); renderSaveStatus(); }
   function runFor(id) { return A.state.runs[id] || null; }
   function caseUrl(id) { return '#/case/' + id; }
 
+  // Small line icons, drawn for this app as inline SVG so they need no files and take the text colour.
   var ICON = {
     check: '<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     x: '<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
@@ -41,12 +59,16 @@
     play: '<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></svg>'
   };
 
+  // A status label: an icon plus words. Pass and fail are never shown by colour alone.
   function status(kind, text) {
     var icon = kind === 'good' ? ICON.check : kind === 'bad' ? ICON.x : ICON.dot;
     return '<span class="status status-' + kind + '">' + icon + '<span>' + esc(text) + '</span></span>';
   }
 
   // Minimal Python highlighter for the case code.
+  // It only needs to know the few words and symbols the two cases use. The regular expression cuts a line into
+  // pieces (spaces, keywords, numbers, names, operators, brackets), and each known kind is wrapped in a <span>
+  // whose colour comes from the stylesheet. Everything is escaped on the way, so the code shows exactly as typed.
   function highlight(line) {
     var out = '';
     var re = /(\s+|\bdef\b|\breturn\b|\bfor\b|\bin\b|\brange\b|\blen\b|\d+|[A-Za-z_]\w*|>=|<=|\+=|[><+\-=:()[\],])/g;
@@ -80,6 +102,9 @@
   }
 
   // ---------- confirm dialog ----------
+  // Asks before anything that throws work away (restart, practice again, clear progress). Uses the page's own
+  // <dialog> so it matches the app and traps keyboard focus, and returns a Promise that is true for "OK".
+  // Focus goes back to the button that opened it. Older browsers without <dialog> get window.confirm instead.
   function confirmAction(title, body, okLabel) {
     var dlg = document.getElementById('confirm');
     document.getElementById('confirm-title').textContent = title;
@@ -100,6 +125,7 @@
   }
 
   // ---------- routing ----------
+  // Turns the address into a screen. An unknown or old address goes to the Cases screen instead of an error.
   function parseRoute() {
     var parts = location.hash.replace(/^#\/?/, '').split('/');
     if (parts[0] === 'case' && C.getCase(parts[1])) return { name: 'case', id: parts[1] };
@@ -107,6 +133,10 @@
     return { name: 'library' }; // every other route, old #/welcome included
   }
 
+  /* Draws the current screen. Called after every action and whenever the address changes.
+     Before replacing the screen it remembers which control had focus and how far each pane was scrolled
+     (elements marked data-key and data-scroll), and afterwards it restores both. On a new screen, focus moves
+     to its heading instead, which is how a screen-reader user hears that the screen changed. */
   function render() {
     var r = parseRoute();
     var key = r.name + ':' + (r.id || '');
@@ -156,6 +186,8 @@
     }).join('') + '</div>';
   }
 
+  // How a case shows on the Cases screen: not started, in progress, or completed (and how many times),
+  // with the matching button label.
   function caseStatus(c) {
     var run = runFor(c.id);
     var times = A.state.history.filter(function (h) { return h.caseId === c.id; }).length;
@@ -181,11 +213,13 @@
       r.fix.attempts.every(function (a) { return obj(a) && !!C.getVariant(c, a.variant) && Array.isArray(a.results); }) &&
       (r.fix.selected == null || !!C.getVariant(c, r.fix.selected));
   }
+  // The run for a case, starting a fresh one if there is none or the saved one is unusable.
   function ensureRun(c) {
     if (!validRun(c, A.state.runs[c.id])) { A.state.runs[c.id] = C.createRun(c.id); save(); }
     return A.state.runs[c.id];
   }
 
+  // A case has three screens, chosen by how far the run has got: its intro, the workspace, or the summary.
   function viewCase(c) {
     var run = ensureRun(c);
     if (run.phase === 'intro') return A.v.viewIntro(c);
@@ -201,12 +235,16 @@
   // Transient UI state (not saved): side tab, active test, one-shot motion flags.
   var ui = { tab: 'main', tabCase: null, active: {}, flash: false, justVerified: false, seen: {}, steps: {}, switching: false };
 
+  // Which version of the suspect line the code pane shows: the buggy one, or the learner's chosen fix while
+  // they are in the fix step.
   function shownVariant(c, run) {
     return run.phase === 'fix' ? (run.fix.selected || c.originalVariant) : c.originalVariant;
   }
 
+  // A keycap, used to show keyboard shortcuts beside the controls they press.
   function kbd(k, cls) { return '<kbd class="kbd' + (cls ? ' ' + cls : '') + '" aria-hidden="true">' + k + '</kbd>'; }
 
+  // The test card that is selected: the one the learner picked, or else the first one not yet run.
   function activeTest(c, run) {
     var id = ui.active[c.id];
     if (id && C.getTest(c, id)) return id;
@@ -217,6 +255,7 @@
   // ---------- actions ----------
   function currentCase() { var r = parseRoute(); return r.name === 'case' ? C.getCase(r.id) : null; }
 
+  // Switches the side pane's tab (Tests, Evidence or Hints) and moves focus to it.
   function showTab(tab) {
     if (ui.tab !== tab) ui.switching = true;
     ui.tab = tab;
@@ -224,6 +263,7 @@
     render();
   }
 
+  // Throws away the run for one case and starts again from its intro. Completed history is kept.
   function startFresh(id) {
     A.state.runs[id] = C.createRun(id);
     ui.seen[id] = 0; ui.steps[id] = null; ui.active[id] = null; ui.tab = 'main';
@@ -247,6 +287,9 @@
     }
   };
 
+  // One click listener for every button on every screen. It finds the nearest element with data-action and
+  // calls the action of that name with the current case and run. The screens are rebuilt after each action,
+  // so listening once on <main> is simpler than adding a listener to every new button.
   main.addEventListener('click', function (ev) {
     var el = ev.target.closest('[data-action]');
     if (!el || !main.contains(el)) return;
@@ -296,6 +339,7 @@
   });
 
   // ---------- exports for the view files ----------
+  // Everything below is shared through NarrowApp so the view files in js/app/ can use it.
   A.esc = esc;
   // Case text marks code with backticks: escape it, then set each `span` as <code>.
   A.prose = function (s) { return esc(s).replace(/`([^`]+)`/g, "<code class=\"mono\">$1</code>"); };

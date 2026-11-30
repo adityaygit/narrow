@@ -1,4 +1,9 @@
-/* Tests panel: next-step prompt, prediction controls, test cards. Registers on window.NarrowApp (see js/app/core.js). */
+/* Tests panel: next-step prompt, prediction controls, test cards. Registers on window.NarrowApp (see js/app/core.js).
+
+   This is where the method's first rule lives: predict, then run. Each test card asks for a prediction
+   (True/False for case 1, a number for case 2) and only then runs the program. After a run, the card shows
+   three rows side by side, kept apart on purpose: what the requirement expects, what the learner predicted,
+   and what the program returned. A correct prediction of buggy behaviour counts as a good prediction. */
 (function () {
   'use strict';
   var A = window.NarrowApp;
@@ -7,6 +12,8 @@
   var reopen = ui.reopen = ui.reopen || {};
   var lastRan = null;
 
+  // The "Next step" line at the top of the panel, for guided cases only. It looks at how far the run has got
+  // (tests run, line inspected, cause found, fix tried) and names the one next thing to do.
   function promptBox(c, run) {
     if (c.kind === 'independent') return ''; // independent cases get no coaching, and every prompt here is instructional
     var next = c.tests.filter(function (t) { return !C.latestEvidence(run, t.id); })[0];
@@ -21,10 +28,13 @@
     return '<div class="prompt"><p class="b-label">Next step</p><p class="prompt-t">' + text + '</p></div>';
   }
 
+  // The data-key of a test's prediction control, so render() can put keyboard focus back on it.
   function predKey(c, run, id) {
     return c.predictionType === 'bool' ? 'pred-' + id + '-' + (run.predictions[id] === 'False' ? 'False' : 'True') : 'pred-' + id;
   }
 
+  // The prediction input: a True/False pair of radio buttons for case 1, or a number box for case 2.
+  // Its value is kept in run.predictions as the learner types (see the input listener in core.js).
   function predictionControl(c, run, t) {
     var v = run.predictions[t.id] || '';
     if (c.predictionType === 'bool') {
@@ -47,6 +57,8 @@
     '</dl>';
   }
 
+  // One test: its call, why that input was chosen, then either the prediction and Run button (not run yet,
+  // or "Run again" pressed) or the latest result with plain-language feedback.
   function testCard(c, run, t, idx, activeId) {
     var e = C.latestEvidence(run, t.id);
     var open = !e || reopen[t.id];
@@ -66,6 +78,7 @@
       '</li>';
   }
 
+  // All three test cards.
   function testsSection(c, run) {
     var activeId = activeTest(c, run);
     var html = '<div class="tests"><div class="section-head"><h2 id="tests-h">Tests</h2></div><ul class="test-list">' +
@@ -74,6 +87,9 @@
     return html;
   }
 
+  // The Run test button. With no usable prediction it shows an error on that card and stops: the program
+  // never runs before the learner has committed to an answer. Otherwise it runs the test through
+  // NarrowCases.runTest, saves, moves on to the next test not yet run, and announces the result.
   A.actions['run'] = function (c, run, el) {
     var id = el.getAttribute('data-test');
     var pred = C.normalizePrediction(c, run.predictions[id]);
