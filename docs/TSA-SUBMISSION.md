@@ -10,7 +10,8 @@ Theme for 2026 to 2027: improving how people learn, teach, practise or develop n
 |---|---|---|
 | School round (in Teams, by 11:59 pm ET) | "Software completed: provide zip file or access to GitHub repository in advance", then an interview | Ready: the repository is public at https://github.com/adityaygit/narrow, and a source zip is in the `submission` folder beside this project |
 | Nationals (online, by 11:59 pm ET on the mid-May date) | A URL to the code: a GitHub repository or a PDF of all the code | Ready: the repository URL |
-| Nationals (same date) | Resources and AI Reflection, as a PDF, 4 pages at most | Draft ready: `docs/resources-and-ai-reflection.pdf` (2 pages). The team must read it, fix anything that isn't true for us, add the team ID, then print it again from the `.html` file |
+| Nationals (same date) | Resources and AI Reflection, as a PDF, 4 pages at most | Draft ready: `docs/resources-and-ai-reflection.pdf` (3 pages). It follows the official form in the Forms Appendix question by question. The team must read it, fix anything that isn't true for us, add the team ID, then print it again from the `.html` file |
+| With the documentation | Student Copyright Checklist, signed by the chapter advisor | Answers ticked, in the `submission` folder beside this project (kept out of the repository because it carries names and signatures). Each student adds their name; the advisor signs the three lines |
 | At the conference | A live presentation (7 minutes) and questions (3 minutes) | To prepare: the plan is below |
 
 ## Rule by rule
@@ -26,6 +27,7 @@ Theme for 2026 to 2027: improving how people learn, teach, practise or develop n
 | Presentation covers design process, end-user applications, demonstration and information on the design (Evaluation G) | | See "Presentation plan" |
 | GenAI allowed with a Resources and AI Reflection form (General Rules G) | AI use is recorded in `AI-USE.md` and summarised in the reflection PDF | `AI-USE.md`, `docs/` |
 | Honor statement: own work, no plagiarism or copyright violation (General Rules D) | Copied designs, fonts and AI help are all credited; fonts and Pyodide are used under their licences | README "Design sources", reflection PDF |
+| Copyright checklist (Forms Appendix) | No music or sound. Graphics are our own (logos, icons, line drawings) or AI-generated (the landing note), none copyrighted by others. Others' ideas (design references, accessibility rules) are cited | README "Design sources", `AI-USE.md` |
 | Team of at most 3 (Eligibility) | | Team to confirm |
 | TSA competition attire (Attire) | | Team |
 
@@ -91,6 +93,8 @@ Line numbers are as of 30 November 2026 and move when the code changes.
 
 - [ ] Every member reads the code they'll explain, and the case wording.
 - [ ] Read the reflection PDF, correct anything that isn't true, add the team ID, and print it again.
+- [ ] Confirm who made the two logo images. The copyright checklist says the graphics are our own; if the logos came from somewhere else, that answer and the README need changing.
+- [ ] Each student fills in their name on the copyright checklist, and the advisor signs it.
 - [ ] Confirm the yearly theme wording and any Georgia-specific rules with the advisor.
 - [ ] Commit and push the latest code, so the repository judges see matches the app.
 - [ ] Make a fresh zip after the last change (see README "Submission").
